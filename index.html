@@ -16,10 +16,11 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --green: #10b981;
+      --blue: #38bdf8;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 900px; margin: 0 auto; }
+    .container { max-width: 940px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
     h1 { margin: 0; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
     .badge { background: var(--red); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.5px; }
@@ -29,20 +30,26 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; align-items: end; }
     .grid-4 { display: grid; grid-template-columns: 1fr 1fr 0.7fr 1.6fr; gap: 10px; }
-    @media (max-width: 700px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    .grid-url-test { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4, .grid-url-test { grid-template-columns: 1fr; }
+    }
     label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
     input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-alt); color: var(--text); font-size: 0.9rem; }
     input:focus, select:focus { outline: none; border-color: var(--gold); }
     button { padding: 10px 16px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.15s; }
-    .btn-primary { background: var(--red); color: #fff; width: 100%; font-size: 0.96rem; padding: 12px; }
-    .btn-primary:hover { background: var(--red-hover); }
-    .btn-gold { background: var(--gold); color: #111827; width: 100%; font-size: 0.96rem; padding: 11px 16px; font-weight: 700; }
-    .btn-gold:hover { background: #eab308; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--red); color: #fff; width: 100%; font-size: 0.95rem; padding: 12px; }
+    .btn-primary:hover:not(:disabled) { background: var(--red-hover); }
+    .btn-gold { background: var(--gold); color: #111827; width: 100%; font-size: 0.95rem; padding: 11px 16px; font-weight: 700; }
+    .btn-gold:hover:not(:disabled) { background: #eab308; }
+    .btn-green { background: #059669; color: #fff; width: 100%; font-size: 0.95rem; padding: 11px 16px; }
+    .btn-green:hover:not(:disabled) { background: #047857; }
     .btn-secondary { background: var(--card-alt); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--muted); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--muted); }
     .btn-danger { background: #3f1515; color: #fca5a5; border: 1px solid #7f1d1d; }
-    .btn-danger:hover { background: #5c1919; }
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; white-space: nowrap; }
+    .btn-danger:hover:not(:disabled) { background: #5c1919; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; white-space: nowrap; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 8px; }
     .tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
@@ -52,11 +59,19 @@
     .alert.ok { display: block; background: #064e3b; border: 1px solid #059669; color: #a7f3d0; }
     .alert.err { display: block; background: #450a0a; border: 1px solid #b91c1c; color: #fecaca; }
     .live-tracker { display: none; background: #1e2433; border: 1px solid #3b82f6; color: #dbeafe; padding: 12px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.88rem; }
-    .rss-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card-alt); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
-    .rss-info { overflow: hidden; }
-    .rss-info strong { display: block; font-size: 0.9rem; }
-    .rss-info span { font-size: 0.78rem; color: var(--muted); word-break: break-all; }
-    .rss-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .test-box { margin-top: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-alt); display: none; }
+    .test-box.ok { border-color: #059669; background: #0b241d; }
+    .test-box.warn { border-color: #b45309; background: #261b0b; }
+    .test-box.loading { border-color: #3b82f6; background: #161f33; }
+    .preview-list { margin: 10px 0 0 0; padding-left: 18px; font-size: 0.84rem; color: #e5e7eb; }
+    .preview-list li { margin-bottom: 5px; }
+    .rss-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card-alt); padding: 11px 13px; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); flex-wrap: wrap; }
+    .rss-info { flex: 1; min-width: 220px; overflow: hidden; }
+    .rss-info strong { font-size: 0.92rem; }
+    .rss-url { display: block; font-size: 0.76rem; color: var(--muted); word-break: break-all; margin-top: 3px; }
+    .city-pill { display: inline-block; background: #1e293b; color: var(--blue); border: 1px solid #334155; font-size: 0.7rem; padding: 2px 7px; border-radius: 99px; margin-left: 6px; font-weight: 600; }
+    .rss-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .maks-mini { width: 68px; padding: 6px 8px; font-size: 0.8rem; text-align: center; }
     .news-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card-alt); border: 1px solid var(--border); padding: 11px 14px; border-radius: 8px; margin-bottom: 8px; }
     .news-meta { font-size: 0.75rem; color: var(--gold); font-weight: 600; margin-bottom: 3px; }
     .news-title { font-size: 0.9rem; color: #fff; line-height: 1.35; }
@@ -67,8 +82,10 @@
     .pill-success { background: #065f46; color: #6ee7b7; }
     .pill-failure { background: #7f1d1d; color: #fca5a5; }
     .pill-running { background: #78350f; color: #fde68a; }
+    .unsaved-banner { display: none; background: #422006; border: 1px solid #d97706; color: #fde68a; padding: 9px 12px; border-radius: 8px; font-size: 0.83rem; margin-bottom: 12px; }
     ul.riwayat-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.85rem; max-height: 240px; overflow-y: auto; }
     ul.riwayat-list li { margin-bottom: 6px; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -80,7 +97,7 @@
 
   <div id="alertBox" class="alert"></div>
 
-  <!-- KONEKSI GITHUB (BISA DILIPAT SETELAH TERSIMPAN) -->
+  <!-- KONEKSI GITHUB -->
   <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">🔑 Koneksi Repository GitHub</h2>
@@ -92,7 +109,7 @@
         <input type="text" id="ghOwner" value="masmasngonten" />
       </div>
       <div>
-        <label>Nama Repository</label>
+        <label>Nama Repository Mesin</label>
         <input type="text" id="ghRepo" value="botbrita" />
       </div>
       <div>
@@ -109,20 +126,23 @@
     </div>
   </div>
 
-  <!-- PANEL UTAMA: REFRESH MANUAL & GRAB DATA KE SITUS BERITA -->
+  <!-- PANEL UTAMA GRAB MANUAL -->
   <div class="card hero-grab">
     <h2>⚡ Refresh Manual & Grab Berita Terbaru Sekarang</h2>
     <p style="margin:0 0 14px 0; font-size:0.84rem; color:#d1d5db;">
-      Perintahkan mesin langsung menyisir seluruh media berita aktif saat ini, merender video berita terbaru, dan mengirimkannya ke Telegram tanpa menunggu jadwal.
+      Perintahkan mesin menyisir seluruh media nasional & lokal yang aktif, merender video, dan mengirimkannya ke Telegram tanpa menunggu jadwal.
     </p>
     <div class="grid-3">
       <div>
-        <label>Target Jumlah Video</label>
+        <label>Target Jumlah Video (Sekali Grab)</label>
         <select id="grabJumlah">
           <option value="">Sesuai Pengaturan (config.json)</option>
-          <option value="1">1 Video Teratas</option>
-          <option value="2">2 Video Teratas</option>
-          <option value="3">3 Video Teratas</option>
+          <option value="1">1 Video</option>
+          <option value="2">2 Video</option>
+          <option value="3">3 Video</option>
+          <option value="5">5 Video</option>
+          <option value="8">8 Video</option>
+          <option value="10">10 Video</option>
         </select>
       </div>
       <div>
@@ -144,36 +164,128 @@
 
   <!-- NAVIGASI TAB -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="bukaTab('tabRadar', this)">📡 Radar Berita Situs Media</button>
+    <button class="tab-btn active" onclick="bukaTab('tabMedia', this)">📰 Media Lokal & Test RSS</button>
+    <button class="tab-btn" onclick="bukaTab('tabRadar', this)">📡 Radar Berita</button>
     <button class="tab-btn" onclick="bukaTab('tabManual', this)">🎯 Input URL Bebas</button>
-    <button class="tab-btn" onclick="bukaTab('tabConfig', this)">⚙️ Pengaturan & Sumber RSS</button>
-    <button class="tab-btn" onclick="bukaTab('tabRiwayat', this)">🗂️ Riwayat & Log</button>
+    <button class="tab-btn" onclick="bukaTab('tabConfig', this)">⚙️ Pengaturan & Log</button>
   </div>
 
-  <!-- TAB 1: RADAR LIVE HEADLINE DARI SITUS BERITA -->
-  <div id="tabRadar" class="tab-panel active">
+  <!-- TAB 1: TAMBAH, TEST RSS & DAFTAR MEDIA LOKAL -->
+  <div id="tabMedia" class="tab-panel active">
+    <div class="card">
+      <h2>➕ Tambah & Test Media Lokal / Nasional</h2>
+      <p class="hint" style="margin-top:-6px; margin-bottom:14px;">
+        Tempel alamat situs berita kota (Surabaya, Semarang, Bandung, Bogor, dll.) atau langsung link RSS-nya. Dashboard akan otomatis mencoba mencari & menguji RSS yang tersedia.
+      </p>
+
+      <div class="grid-url-test">
+        <div>
+          <label>URL Situs Berita atau Link RSS</label>
+          <input type="url" id="testMediaUrl" placeholder="Contoh: https://namamedialokal.co.id atau https://.../rss" />
+        </div>
+        <div>
+          <button type="button" class="btn-gold" id="btnTestRss" style="width:auto; padding:10px 20px;" onclick="testUrlRss()">🧪 Test & Cari RSS</button>
+        </div>
+      </div>
+
+      <div id="testResultBox" class="test-box"></div>
+
+      <!-- FORM KONFIRMASI MASUKKAN KE DAFTAR GRAB -->
+      <div id="addMediaForm" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label>Nama Media</label>
+            <input type="text" id="addMediaNama" placeholder="Contoh: Suara Surabaya" />
+          </div>
+          <div>
+            <label>Kota / Wilayah</label>
+            <input type="text" id="addMediaKota" list="kotaPresets" placeholder="Surabaya / Semarang / Bandung / Bogor..." />
+            <datalist id="kotaPresets">
+              <option value="Nasional"></option>
+              <option value="Surabaya"></option>
+              <option value="Semarang"></option>
+              <option value="Bandung"></option>
+              <option value="Bogor"></option>
+              <option value="Yogyakarta"></option>
+              <option value="Solo"></option>
+              <option value="Malang"></option>
+              <option value="Banyuwangi"></option>
+              <option value="Jember"></option>
+              <option value="Medan"></option>
+              <option value="Makassar"></option>
+              <option value="Denpasar"></option>
+              <option value="Jawa Timur"></option>
+              <option value="Jawa Tengah"></option>
+              <option value="Jawa Barat"></option>
+            </datalist>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label>URL RSS yang Akan Di-Grab</label>
+            <input type="url" id="addMediaRss" placeholder="https://.../rss" />
+          </div>
+          <div>
+            <label>Maksimal Berita Diambil per Grab (Media Ini)</label>
+            <input type="number" id="addMediaMaks" min="1" max="30" value="10" />
+          </div>
+        </div>
+        <button type="button" class="btn-green" onclick="masukkanMediaKeDaftar()">➕ Masukkan ke Daftar Media Grab & Simpan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">📋 Daftar Media yang Di-Grab (<span id="countMedia">0</span> media)</h2>
+          <span class="hint">Atur aktif/nonaktif atau batas berita yang diambil tiap media dalam satu kali grab.</span>
+        </div>
+        <select id="filterKotaMedia" style="width:auto; min-width:150px;" onchange="renderRssList()">
+          <option value="SEMUA">Semua Wilayah</option>
+        </select>
+      </div>
+
+      <div id="unsavedBanner" class="unsaved-banner">
+        ⚠️ Ada perubahan pada daftar media yang belum disimpan ke GitHub. Klik tombol <strong>💾 Simpan Perubahan Daftar Media</strong> di bawah.
+      </div>
+
+      <div id="listRss"></div>
+
+      <div style="margin-top:14px;">
+        <button type="button" class="btn-primary" onclick="simpanConfigKeGithub()">💾 Simpan Perubahan Daftar Media</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: RADAR LIVE HEADLINE -->
+  <div id="tabRadar" class="tab-panel">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
           <h2 style="margin:0;">📡 Radar Judul Berita Terkini</h2>
-          <span style="font-size:0.8rem; color:var(--muted);">Tarik judul berita terbaru langsung dari portal media untuk dipilih manual.</span>
+          <span class="hint">Tarik judul terbaru langsung dari seluruh media aktif (nasional & lokal) untuk dipilih manual.</span>
         </div>
-        <button class="btn-primary" style="width:auto; padding:10px 18px;" onclick="scanHeadlinesLive()">🔍 Grab Judul dari Situs Berita</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="radarFilterKota" style="width:auto; min-width:140px;">
+            <option value="SEMUA">Semua Wilayah</option>
+          </select>
+          <button class="btn-primary" style="width:auto; padding:10px 18px;" onclick="scanHeadlinesLive()">🔍 Grab Judul Sekarang</button>
+        </div>
       </div>
       <div id="radarResults">
         <div style="color:var(--muted); font-size:0.86rem; padding:14px; background:var(--card-alt); border-radius:8px;">
-          Klik tombol <strong>🔍 Grab Judul dari Situs Berita</strong> di atas untuk menarik berita terbaru yang baru saja tayang di CNN Indonesia, Detik, Antara, Republika, Tempo, dan Sindonews.
+          Klik tombol <strong>🔍 Grab Judul Sekarang</strong> untuk menarik berita terbaru sesuai daftar media & batas maksimal per media Anda.
         </div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 2: URL MANUAL BEBAS -->
+  <!-- TAB 3: URL MANUAL BEBAS -->
   <div id="tabManual" class="tab-panel">
     <div class="card">
       <h2>🎯 Buat Video dari Link Artikel Tertentu</h2>
       <div style="margin-bottom: 14px;">
-        <label>URL Artikel Berita (Dari situs berita mana saja)</label>
+        <label>URL Artikel Berita (Dari situs mana saja)</label>
         <input type="url" id="manualUrl" placeholder="https://contohsitus.com/berita-hari-ini..." />
       </div>
       <div class="grid-2" style="margin-bottom: 16px;">
@@ -196,15 +308,36 @@
     </div>
   </div>
 
-  <!-- TAB 3: PENGATURAN CONFIG.JSON -->
+  <!-- TAB 4: PENGATURAN GLOBAL & RIWAYAT -->
   <div id="tabConfig" class="tab-panel">
     <div class="card">
-      <h2>⚙️ Pengaturan Tampilan & Mesin Otomatis</h2>
+      <h2>⚙️ Pengaturan Mesin Grab & Tampilan Video</h2>
       <div class="grid-2" style="margin-bottom: 14px;">
         <div>
-          <label>Maksimal Video per Jadwal Otomatis</label>
-          <input type="number" id="cfgMaksVideo" min="1" max="6" value="3" />
+          <label>Maksimal Video Dibuat per Sekali Grab</label>
+          <input type="number" id="cfgMaksVideo" min="1" max="10" value="3" />
         </div>
+        <div>
+          <label>Default Maksimal Berita Diambil per Media (Sekali Grab)</label>
+          <input type="number" id="cfgMaksPerMedia" min="1" max="30" value="10" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div>
+          <label>Syarat Seleksi Berita Viral / Lokal</label>
+          <select id="cfgMinMedia">
+            <option value="1">1 Media (Utamakan multi-media, boleh berita lokal unik)</option>
+            <option value="2">2 Media (Wajib diberitakan ≥2 media berbeda)</option>
+          </select>
+        </div>
+        <div>
+          <label>Teks Badge Atas (Frame Blur)</label>
+          <input type="text" id="cfgBadgeText" value="KABAR TERKINI" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
         <div>
           <label>Suara Default Jadwal Otomatis</label>
           <select id="cfgSuaraDefault">
@@ -215,20 +348,6 @@
             <option value="Aoede">Aoede (Cewek - Hangat)</option>
           </select>
         </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom: 14px;">
-        <div>
-          <label>Teks Footer Utama (Kanan Bawah)</label>
-          <input type="text" id="cfgFooterUtama" value="RILIS BERITA" />
-        </div>
-        <div>
-          <label>Teks Footer Sub (Kanan Bawah)</label>
-          <input type="text" id="cfgFooterSub" value="HARI INI" />
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom: 14px;">
         <div>
           <label>Kecepatan Zoom Foto</label>
           <select id="cfgZoom">
@@ -237,39 +356,26 @@
             <option value="0.00040">Lebih Cepat (0.00040)</option>
           </select>
         </div>
-        <div>
-          <label>Notifikasi Telegram Jika Tidak Ada Berita Baru</label>
-          <select id="cfgNotifKosong">
-            <option value="true">Aktif (Kirim Laporan Status)</option>
-            <option value="false">Nonaktif (Diam Saja)</option>
-          </select>
-        </div>
       </div>
 
-      <h2 style="margin-top: 22px;">📰 Daftar Sumber RSS Otomatis</h2>
-      <div id="listRss"></div>
-
-      <div class="grid-2" style="margin-top: 12px; margin-bottom: 16px;">
-        <input type="text" id="newRssNama" placeholder="Nama Media (misal: Kompas)" />
-        <div style="display:flex; gap:8px;">
-          <input type="url" id="newRssUrl" placeholder="https://.../rss" />
-          <button class="btn-secondary" type="button" onclick="tambahRss()">+ Tambah</button>
-        </div>
+      <div style="margin-bottom: 16px;">
+        <label>Notifikasi Telegram Jika Tidak Ada Berita Baru</label>
+        <select id="cfgNotifKosong">
+          <option value="true">Aktif (Kirim Laporan Status)</option>
+          <option value="false">Nonaktif (Diam Saja)</option>
+        </select>
       </div>
 
       <button class="btn-primary" onclick="simpanConfigKeGithub()">💾 Simpan Semua Pengaturan</button>
     </div>
-  </div>
 
-  <!-- TAB 4: RIWAYAT & STATUS EKSEKUSI -->
-  <div id="tabRiwayat" class="tab-panel">
     <div class="card">
       <h2>📡 Riwayat Eksekusi Server (GitHub Actions)</h2>
       <div id="listRuns"><span style="color:var(--muted); font-size:0.86rem;">Masukkan GitHub Token di atas untuk melihat status proses.</span></div>
     </div>
 
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <h2 style="margin:0;">🗂️ Memori Anti-Dobel (<span id="countRiwayat">0</span> topik)</h2>
         <button class="btn-danger btn-sm" onclick="resetRiwayatGithub()">🗑️ Reset Memori Riwayat</button>
       </div>
@@ -285,21 +391,37 @@
   let configSha = null;
   let riwayatSha = null;
   let pollTimer = null;
+  let lastRadarItems = [];
+  let mediaDirty = false;
 
   const DEFAULT_RSS_FALLBACK = [
-    { nama: "CNN Indonesia", url: "https://www.cnnindonesia.com/nasional/rss", aktif: true },
-    { nama: "Detik", url: "https://news.detik.com/berita/rss", aktif: true },
-    { nama: "Antara", url: "https://www.antaranews.com/rss/terkini.xml", aktif: true },
-    { nama: "Republika", url: "https://www.republika.co.id/rss", aktif: true },
-    { nama: "Tempo", url: "https://rss.tempo.co/nasional", aktif: true },
-    { nama: "Sindonews", url: "https://nasional.sindonews.com/rss", aktif: true }
+    { nama: "CNN Indonesia", kota: "Nasional", url: "https://www.cnnindonesia.com/nasional/rss", maks_ambil: 10, aktif: true },
+    { nama: "Detik", kota: "Nasional", url: "https://news.detik.com/berita/rss", maks_ambil: 10, aktif: true },
+    { nama: "Antara", kota: "Nasional", url: "https://www.antaranews.com/rss/terkini.xml", maks_ambil: 10, aktif: true },
+    { nama: "Republika", kota: "Nasional", url: "https://www.republika.co.id/rss", maks_ambil: 10, aktif: true },
+    { nama: "Tempo", kota: "Nasional", url: "https://rss.tempo.co/nasional", maks_ambil: 10, aktif: true },
+    { nama: "Sindonews", kota: "Nasional", url: "https://nasional.sindonews.com/rss", maks_ambil: 10, aktif: true }
   ];
+
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function tampilAlert(pesan, tipe = "ok") {
     const el = document.getElementById("alertBox");
     el.textContent = pesan;
     el.className = "alert " + tipe;
-    setTimeout(() => { el.style.display = "none"; el.className = "alert"; }, 6500);
+    el.style.display = "block";
+    clearTimeout(window._alertTimeout);
+    window._alertTimeout = setTimeout(() => {
+      el.style.display = "none";
+      el.className = "alert";
+    }, 6500);
   }
 
   function bukaTab(idTab, btn) {
@@ -307,6 +429,11 @@
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.getElementById(idTab).classList.add("active");
     btn.classList.add("active");
+  }
+
+  function setMediaDirty(dirty) {
+    mediaDirty = dirty;
+    document.getElementById("unsavedBanner").style.display = dirty ? "block" : "none";
   }
 
   function toBase64Unicode(str) {
@@ -351,19 +478,307 @@
     return data;
   }
 
+  async function fetchWithTimeout(url, timeoutMs = 8500) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      return await fetch(url, { signal: ctrl.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // ==========================================
+  // AUTO-TEST & PENCARI RSS
+  // ==========================================
+  async function cekFeedRss2Json(rssUrl) {
+    try {
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+      const res = await fetchWithTimeout(apiUrl, 9000);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data.status === "ok" && Array.isArray(data.items) && data.items.length > 0) {
+        return {
+          rssUrl,
+          title: (data.feed && data.feed.title ? data.feed.title.trim() : ""),
+          items: data.items
+        };
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function cariLinkRssDiHtml(pageUrl) {
+    try {
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(pageUrl)}`;
+      const res = await fetchWithTimeout(proxyUrl, 9000);
+      if (!res.ok) return [];
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const found = [];
+
+      doc.querySelectorAll('link[rel="alternate"]').forEach(el => {
+        const tipe = (el.getAttribute("type") || "").toLowerCase();
+        const href = el.getAttribute("href");
+        if (href && (tipe.includes("rss") || tipe.includes("atom") || tipe.includes("xml"))) {
+          try { found.push(new URL(href, pageUrl).href); } catch (_) {}
+        }
+      });
+
+      if (found.length < 3) {
+        doc.querySelectorAll('a[href]').forEach(el => {
+          const href = el.getAttribute("href") || "";
+          const teks = (el.textContent || "").toLowerCase();
+          if (href.match(/(\/rss|\/feed|\.xml)/i) || teks === "rss" || teks.includes("rss feed")) {
+            try {
+              const abs = new URL(href, pageUrl).href;
+              if (abs.startsWith("http") && !found.includes(abs)) found.push(abs);
+            } catch (_) {}
+          }
+        });
+      }
+      return [...new Set(found)].slice(0, 5);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function buatKandidatPolaRss(inputUrl) {
+    const u = new URL(inputUrl);
+    const cleanPath = u.pathname.replace(/\/+$/, "");
+    const baseWithPath = u.origin + cleanPath;
+    const kandidat = [];
+    if (cleanPath && cleanPath !== "") {
+      kandidat.push(
+        `${baseWithPath}/rss`,
+        `${baseWithPath}/feed`,
+        `${baseWithPath}/rss.xml`
+      );
+    }
+    kandidat.push(
+      `${u.origin}/rss`,
+      `${u.origin}/feed`,
+      `${u.origin}/rss.xml`,
+      `${u.origin}/index.xml`,
+      `${u.origin}/berita/rss`
+    );
+    return [...new Set(kandidat)].filter(c => c !== inputUrl);
+  }
+
+  function namaBersihDariUrl(urlStr) {
+    try {
+      return new URL(urlStr).hostname.replace(/^www\./, "").split(".")[0]
+        .replace(/[-_]/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+    } catch (_) {
+      return "Media Lokal";
+    }
+  }
+
+  async function testUrlRss(urlParam = null) {
+    const box = document.getElementById("testResultBox");
+    const form = document.getElementById("addMediaForm");
+    const btn = document.getElementById("btnTestRss");
+
+    let raw = (urlParam || document.getElementById("testMediaUrl").value).trim();
+    if (!raw) return tampilAlert("Masukkan URL situs berita atau link RSS terlebih dahulu.", "err");
+    if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
+
+    try {
+      new URL(raw);
+    } catch (_) {
+      return tampilAlert("Format URL tidak valid. Contoh: https://namamedia.co.id", "err");
+    }
+
+    document.getElementById("testMediaUrl").value = raw;
+    btn.disabled = true;
+    box.style.display = "block";
+    box.className = "test-box loading";
+    form.style.display = "none";
+
+    const maksGlobal = parseInt(document.getElementById("cfgMaksPerMedia").value, 10) || 10;
+
+    try {
+      // 1. Uji URL langsung
+      box.innerHTML = "⏳ <strong>Langkah 1/3:</strong> Menguji apakah URL tersebut merupakan RSS valid...";
+      let hasil = await cekFeedRss2Json(raw);
+
+      // 2. Auto-cari tag RSS di HTML situs
+      if (!hasil) {
+        box.innerHTML = "🔎 <strong>Langkah 2/3:</strong> URL bukan RSS langsung. Mencari link RSS di dalam halaman situs...";
+        const linksHtml = await cariLinkRssDiHtml(raw);
+        for (const kandidat of linksHtml) {
+          box.innerHTML = `🔎 <strong>Langkah 2/3:</strong> Menguji link RSS ditemukan: <span style="color:#fde68a;">${escHtml(kandidat)}</span>`;
+          hasil = await cekFeedRss2Json(kandidat);
+          if (hasil) break;
+        }
+      }
+
+      // 3. Coba pola alamat RSS umum
+      if (!hasil) {
+        const polaUmum = buatKandidatPolaRss(raw);
+        for (let i = 0; i < polaUmum.length; i++) {
+          box.innerHTML = `🔎 <strong>Langkah 3/3:</strong> Menguji pola RSS umum (${i + 1}/${polaUmum.length}): <span style="color:#fde68a;">${escHtml(polaUmum[i])}</span>`;
+          hasil = await cekFeedRss2Json(polaUmum[i]);
+          if (hasil) break;
+        }
+      }
+
+      if (hasil) {
+        const jumlahTampil = Math.min(5, hasil.items.length);
+        const listPreview = hasil.items.slice(0, jumlahTampil).map(it =>
+          `<li>${escHtml(it.title)} <span style="color:var(--muted); font-size:0.75rem;">${it.pubDate ? "(" + escHtml(it.pubDate) + ")" : ""}</span></li>`
+        ).join("");
+
+        box.className = "test-box ok";
+        box.innerHTML = `
+          <div style="font-weight:700; color:#6ee7b7; margin-bottom:6px;">
+            ✅ RSS Valid & Siap Di-Grab! (${hasil.items.length} artikel terbaca saat test)
+          </div>
+          <div style="font-size:0.83rem; color:#d1d5db;">
+            <strong>URL RSS Terdeteksi:</strong> ${escHtml(hasil.rssUrl)}
+          </div>
+          <ul class="preview-list">${listPreview}</ul>
+          <div class="hint" style="margin-top:8px;">
+            Pratinjau di browser dapat dibatasi layanan pembaca RSS pihak ketiga; saat grab berjalan di server GitHub Actions, skrip mengambil langsung hingga batas maksimal berita yang Anda atur.
+          </div>
+        `;
+
+        document.getElementById("addMediaNama").value = hasil.title || namaBersihDariUrl(raw);
+        document.getElementById("addMediaRss").value = hasil.rssUrl;
+        document.getElementById("addMediaMaks").value = maksGlobal;
+        if (!document.getElementById("addMediaKota").value) {
+          document.getElementById("addMediaKota").value = "";
+        }
+        form.style.display = "block";
+      } else {
+        box.className = "test-box warn";
+        box.innerHTML = `
+          <div style="font-weight:700; color:#fde68a; margin-bottom:6px;">
+            ⚠️ RSS Tidak Berhasil Ditemukan / Diuji dari Browser
+          </div>
+          <div style="font-size:0.84rem; color:#e5e7eb; line-height:1.45;">
+            Kemungkinan situs ini tidak menyediakan RSS publik, URL RSS-nya berada di alamat khusus (cek footer situs bertuliskan <em>RSS</em>), atau situs memblokir permintaan dari proxy browser.<br/>
+            Jika Anda sudah tahu alamat RSS aslinya, Anda tetap bisa mengedit kolom <strong>URL RSS</strong> di bawah dan memasukkannya agar diuji langsung oleh server GitHub Actions.
+          </div>
+        `;
+        document.getElementById("addMediaNama").value = namaBersihDariUrl(raw);
+        document.getElementById("addMediaRss").value = raw;
+        document.getElementById("addMediaMaks").value = maksGlobal;
+        form.style.display = "block";
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function masukkanMediaKeDaftar() {
+    const nama = document.getElementById("addMediaNama").value.trim();
+    const kota = document.getElementById("addMediaKota").value.trim() || "Umum";
+    const url = document.getElementById("addMediaRss").value.trim();
+    const maks = Math.max(1, Math.min(30, parseInt(document.getElementById("addMediaMaks").value, 10) || 10));
+
+    if (!nama || !url) {
+      return tampilAlert("Isi Nama Media dan URL RSS terlebih dahulu.", "err");
+    }
+
+    if (!currentConfig) {
+      currentConfig = {
+        jumlah_video_maks: parseInt(document.getElementById("cfgMaksVideo").value, 10) || 3,
+        maks_artikel_per_media: parseInt(document.getElementById("cfgMaksPerMedia").value, 10) || 10,
+        min_media_sama: parseInt(document.getElementById("cfgMinMedia").value, 10) || 1,
+        suara_default: document.getElementById("cfgSuaraDefault").value,
+        kecepatan_zoom: parseFloat(document.getElementById("cfgZoom").value) || 0.00025,
+        badge_text: document.getElementById("cfgBadgeText").value.trim() || "KABAR TERKINI",
+        notif_kosong: document.getElementById("cfgNotifKosong").value === "true",
+        daftar_rss: DEFAULT_RSS_FALLBACK.slice()
+      };
+    }
+
+    if (!Array.isArray(currentConfig.daftar_rss)) currentConfig.daftar_rss = [];
+
+    const sudahAda = currentConfig.daftar_rss.some(item => item.url.trim().toLowerCase() === url.toLowerCase());
+    if (sudahAda) {
+      return tampilAlert("URL RSS tersebut sudah ada di dalam daftar media grab.", "err");
+    }
+
+    currentConfig.daftar_rss.push({
+      nama,
+      kota,
+      url,
+      maks_ambil: maks,
+      aktif: true
+    });
+
+    perbaruiDropdownKota();
+    renderRssList();
+    setMediaDirty(true);
+
+    // Langsung simpan ke GitHub bila Token sudah terpasang
+    if (getCreds().token) {
+      const ok = await simpanConfigKeGithub(`✅ "${nama}" (${kota}, maks ${maks} berita/grab) berhasil ditambahkan & disimpan ke config.json!`);
+      if (ok) {
+        document.getElementById("testMediaUrl").value = "";
+        document.getElementById("addMediaForm").style.display = "none";
+        document.getElementById("testResultBox").style.display = "none";
+      }
+    } else {
+      tampilAlert("Media ditambahkan ke layar. Isi GitHub Token di atas lalu simpan agar tersinkron ke server.", "err");
+    }
+  }
+
+  async function testUlangMediaDaftar(idx) {
+    if (!currentConfig || !currentConfig.daftar_rss[idx]) return;
+    const item = currentConfig.daftar_rss[idx];
+    document.getElementById("testMediaUrl").value = item.url;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    await testUrlRss(item.url);
+    document.getElementById("addMediaNama").value = item.nama;
+    document.getElementById("addMediaKota").value = item.kota || "Umum";
+    document.getElementById("addMediaMaks").value = item.maks_ambil || 10;
+  }
+
+  // ==========================================
+  // MANAJEMEN CONFIG.JSON & DAFTAR MEDIA
+  // ==========================================
+  function perbaruiDropdownKota() {
+    const daftar = (currentConfig && currentConfig.daftar_rss) || DEFAULT_RSS_FALLBACK;
+    const setKota = new Set(daftar.map(m => (m.kota || "Umum").trim()));
+    const sorted = [...setKota].sort();
+
+    ["filterKotaMedia", "radarFilterKota"].forEach(idEl => {
+      const sel = document.getElementById(idEl);
+      const prev = sel.value || "SEMUA";
+      sel.innerHTML = `<option value="SEMUA">Semua Wilayah</option>` +
+        sorted.map(k => `<option value="${escHtml(k)}">${escHtml(k)}</option>`).join("");
+      if (sorted.includes(prev)) sel.value = prev;
+      else sel.value = "SEMUA";
+    });
+  }
+
   async function muatConfig() {
     try {
       const c = getCreds();
       const file = await ghFetch(`/contents/config.json?ref=${c.branch}`);
       configSha = file.sha;
       currentConfig = JSON.parse(fromBase64Unicode(file.content));
+      if (!Array.isArray(currentConfig.daftar_rss)) currentConfig.daftar_rss = [];
+
+      const maksDef = currentConfig.maks_artikel_per_media ?? 10;
       document.getElementById("cfgMaksVideo").value = currentConfig.jumlah_video_maks ?? 3;
+      document.getElementById("cfgMaksPerMedia").value = maksDef;
+      document.getElementById("cfgMinMedia").value = String(currentConfig.min_media_sama ?? 1);
+      document.getElementById("cfgBadgeText").value = currentConfig.badge_text ?? "KABAR TERKINI";
       document.getElementById("cfgSuaraDefault").value = currentConfig.suara_default ?? "ACAK";
-      document.getElementById("cfgFooterUtama").value = currentConfig.footer_utama ?? "RILIS BERITA";
-      document.getElementById("cfgFooterSub").value = currentConfig.footer_sub ?? "HARI INI";
       document.getElementById("cfgZoom").value = String(currentConfig.kecepatan_zoom ?? 0.00025);
       document.getElementById("cfgNotifKosong").value = String(currentConfig.notif_kosong ?? true);
+      document.getElementById("addMediaMaks").value = maksDef;
+
       document.getElementById("statusKoneksiBadge").innerHTML = "<span style='color:#10b981;'>● Terhubung</span>";
+      setMediaDirty(false);
+      perbaruiDropdownKota();
       renderRssList();
     } catch (e) {
       document.getElementById("statusKoneksiBadge").innerHTML = "<span style='color:#f87171;'>● Gagal terhubung</span>";
@@ -373,18 +788,38 @@
 
   function renderRssList() {
     const box = document.getElementById("listRss");
-    if (!currentConfig || !currentConfig.daftar_rss) return;
+    const filterKota = document.getElementById("filterKotaMedia").value || "SEMUA";
+    const daftar = (currentConfig && currentConfig.daftar_rss) || [];
+    const maksDef = (currentConfig && currentConfig.maks_artikel_per_media) || 10;
+
+    document.getElementById("countMedia").textContent = daftar.length;
     box.innerHTML = "";
-    currentConfig.daftar_rss.forEach((item, idx) => {
+
+    const itemsDenganIdx = daftar
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => filterKota === "SEMUA" || (item.kota || "Umum") === filterKota);
+
+    if (itemsDenganIdx.length === 0) {
+      box.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; padding:12px; background:var(--card-alt); border-radius:8px;">Belum ada media pada filter ini.</div>`;
+      return;
+    }
+
+    itemsDenganIdx.forEach(({ item, idx }) => {
+      const kota = item.kota || "Umum";
+      const maks = item.maks_ambil || maksDef;
       const div = document.createElement("div");
       div.className = "rss-item";
       div.innerHTML = `
         <div class="rss-info">
-          <strong>${item.nama}</strong>
-          <span>${item.url}</span>
+          <strong>${escHtml(item.nama)}</strong>
+          <span class="city-pill">${escHtml(kota)}</span>
+          <span class="rss-url">${escHtml(item.url)}</span>
         </div>
         <div class="rss-actions">
-          <input type="checkbox" style="width:18px;height:18px;" ${item.aktif ? "checked" : ""} onchange="toggleRss(${idx}, this.checked)" />
+          <span class="hint" style="margin:0;">Maks:</span>
+          <input type="number" class="maks-mini" min="1" max="30" value="${escHtml(maks)}" title="Maksimal berita diambil per grab" onchange="ubahMaksMedia(${idx}, this.value)" />
+          <input type="checkbox" style="width:18px;height:18px;" title="Aktif / Nonaktif" ${item.aktif !== false ? "checked" : ""} onchange="toggleRss(${idx}, this.checked)" />
+          <button type="button" class="btn-secondary btn-sm" onclick="testUlangMediaDaftar(${idx})">Test</button>
           <button type="button" class="btn-danger btn-sm" onclick="hapusRss(${idx})">Hapus</button>
         </div>
       `;
@@ -394,38 +829,40 @@
 
   function toggleRss(idx, status) {
     currentConfig.daftar_rss[idx].aktif = status;
+    setMediaDirty(true);
+  }
+
+  function ubahMaksMedia(idx, val) {
+    const angka = Math.max(1, Math.min(30, parseInt(val, 10) || 10));
+    currentConfig.daftar_rss[idx].maks_ambil = angka;
+    setMediaDirty(true);
   }
 
   function hapusRss(idx) {
+    if (!confirm(`Hapus "${currentConfig.daftar_rss[idx].nama}" dari daftar media grab?`)) return;
     currentConfig.daftar_rss.splice(idx, 1);
+    perbaruiDropdownKota();
     renderRssList();
+    setMediaDirty(true);
   }
 
-  function tambahRss() {
-    const nama = document.getElementById("newRssNama").value.trim();
-    const url = document.getElementById("newRssUrl").value.trim();
-    if (!nama || !url) return tampilAlert("Isi nama media dan URL RSS terlebih dahulu.", "err");
-    if (!currentConfig) currentConfig = { daftar_rss: [] };
-    currentConfig.daftar_rss.push({ nama, url, aktif: true });
-    document.getElementById("newRssNama").value = "";
-    document.getElementById("newRssUrl").value = "";
-    renderRssList();
-  }
-
-  async function simpanConfigKeGithub() {
+  async function simpanConfigKeGithub(pesanSukses = null) {
     try {
       const c = getCreds();
+      const maksPerMedia = Math.max(1, Math.min(30, parseInt(document.getElementById("cfgMaksPerMedia").value, 10) || 10));
       const updated = {
         ...(currentConfig || {}),
-        jumlah_video_maks: parseInt(document.getElementById("cfgMaksVideo").value, 10) || 3,
+        jumlah_video_maks: Math.max(1, Math.min(10, parseInt(document.getElementById("cfgMaksVideo").value, 10) || 3)),
+        maks_artikel_per_media: maksPerMedia,
+        min_media_sama: parseInt(document.getElementById("cfgMinMedia").value, 10) === 2 ? 2 : 1,
+        badge_text: document.getElementById("cfgBadgeText").value.trim().toUpperCase() || "KABAR TERKINI",
         suara_default: document.getElementById("cfgSuaraDefault").value,
-        footer_utama: document.getElementById("cfgFooterUtama").value.trim() || "RILIS BERITA",
-        footer_sub: document.getElementById("cfgFooterSub").value.trim() || "HARI INI",
         kecepatan_zoom: parseFloat(document.getElementById("cfgZoom").value) || 0.00025,
-        notif_kosong: document.getElementById("cfgNotifKosong").value === "true"
+        notif_kosong: document.getElementById("cfgNotifKosong").value === "true",
+        daftar_rss: (currentConfig && Array.isArray(currentConfig.daftar_rss)) ? currentConfig.daftar_rss : DEFAULT_RSS_FALLBACK
       };
       const body = {
-        message: "Update pengaturan via Dashboard",
+        message: "Update daftar media & pengaturan via Dashboard",
         content: toBase64Unicode(JSON.stringify(updated, null, 2)),
         branch: c.branch
       };
@@ -436,16 +873,22 @@
       });
       configSha = res.content.sha;
       currentConfig = updated;
-      tampilAlert("✅ Pengaturan berhasil disimpan ke config.json!");
+      setMediaDirty(false);
+      tampilAlert(pesanSukses || "✅ Semua pengaturan & daftar media berhasil disimpan ke config.json!");
+      return true;
     } catch (e) {
       tampilAlert("Gagal menyimpan pengaturan: " + e.message, "err");
+      return false;
     }
   }
 
+  // ==========================================
+  // EKSEKUSI GRAB & PEMANTAUAN
+  // ==========================================
   function mulaiPantauProses(labelProses) {
     const tracker = document.getElementById("liveTracker");
     tracker.style.display = "block";
-    tracker.innerHTML = `⏳ <strong>${labelProses}:</strong> Mengirim perintah ke server GitHub...`;
+    tracker.innerHTML = `⏳ <strong>${escHtml(labelProses)}:</strong> Mengirim perintah ke server GitHub...`;
 
     if (pollTimer) clearInterval(pollTimer);
     let detik = 0;
@@ -468,18 +911,22 @@
               tracker.innerHTML = `🟢 <strong>Selesai!</strong> Proses #${run.run_number} berhasil dijalankan. Silakan cek Telegram Anda.`;
               tampilAlert("🎉 Proses selesai! Cek hasil video atau laporan status di Telegram Anda.");
             } else {
-              tracker.innerHTML = `🔴 <strong>Proses #${run.run_number} berhenti dengan error (${run.conclusion}).</strong> Periksa tab Actions di GitHub untuk detailnya.`;
+              tracker.innerHTML = `🔴 <strong>Proses #${run.run_number} berhenti dengan error (${escHtml(run.conclusion)}).</strong> Periksa tab Actions di GitHub untuk detailnya.`;
             }
           }
         }
       } catch (e) {
         console.warn("Polling status:", e.message);
       }
-      if (detik >= 360) clearInterval(pollTimer);
+      if (detik >= 420) clearInterval(pollTimer);
     }, 5000);
   }
 
   async function grabBeritaSekarang() {
+    if (mediaDirty) {
+      const lanjutSimpan = confirm("Ada perubahan daftar media yang belum disimpan. Simpan dulu sebelum grab?");
+      if (lanjutSimpan) await simpanConfigKeGithub();
+    }
     try {
       const c = getCreds();
       const jml = document.getElementById("grabJumlah").value;
@@ -533,21 +980,38 @@
     }
   }
 
+  function kirimDariRadar(idx) {
+    const item = lastRadarItems[idx];
+    if (!item || !item.link) return;
+    kirimUrlManual(item.link);
+  }
+
   async function scanHeadlinesLive() {
     const box = document.getElementById("radarResults");
-    const sumberAktif = ((currentConfig && currentConfig.daftar_rss) || DEFAULT_RSS_FALLBACK).filter(s => s.aktif !== false);
-    box.innerHTML = `<div style="color:#fde68a; padding:14px; background:var(--card-alt); border-radius:8px;">⏳ Sedang melakukan grab judul berita terkini dari ${sumberAktif.length} situs media...</div>`;
+    const filterKota = document.getElementById("radarFilterKota").value || "SEMUA";
+    const maksDefault = (currentConfig && currentConfig.maks_artikel_per_media) || 10;
+
+    const sumberAktif = ((currentConfig && currentConfig.daftar_rss) || DEFAULT_RSS_FALLBACK)
+      .filter(s => s.aktif !== false)
+      .filter(s => filterKota === "SEMUA" || (s.kota || "Umum") === filterKota);
+
+    if (sumberAktif.length === 0) {
+      box.innerHTML = `<div style="color:#fca5a5; padding:14px; background:#450a0a; border-radius:8px;">Tidak ada media aktif untuk wilayah yang dipilih.</div>`;
+      return;
+    }
+
+    box.innerHTML = `<div style="color:#fde68a; padding:14px; background:var(--card-alt); border-radius:8px;">⏳ Sedang mengambil judul berita dari ${sumberAktif.length} media (${escHtml(filterKota)})...</div>`;
 
     let kumpulan = [];
     await Promise.all(sumberAktif.map(async (sumber) => {
       try {
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(sumber.url)}`;
-        const res = await fetch(apiUrl);
-        const data = await res.json();
-        if (data.status === "ok" && Array.isArray(data.items)) {
-          data.items.slice(0, 6).forEach(item => {
+        const batas = Math.max(1, Math.min(30, parseInt(sumber.maks_ambil || maksDefault, 10) || 10));
+        const res = await cekFeedRss2Json(sumber.url);
+        if (res && Array.isArray(res.items)) {
+          res.items.slice(0, batas).forEach(item => {
             kumpulan.push({
               media: sumber.nama,
+              kota: sumber.kota || "Umum",
               judul: item.title,
               link: item.link,
               pubDate: item.pubDate || ""
@@ -560,23 +1024,22 @@
     }));
 
     if (kumpulan.length === 0) {
-      box.innerHTML = `<div style="color:#fca5a5; padding:14px; background:#450a0a; border-radius:8px;">⚠️ Tidak dapat memuat pratinjau judul dari browser saat ini. Anda tetap bisa langsung menekan tombol kuning <strong>🔄 Grab & Kirim Berita Sekarang</strong> di bagian atas untuk memproses lewat server GitHub.</div>`;
+      box.innerHTML = `<div style="color:#fca5a5; padding:14px; background:#450a0a; border-radius:8px;">⚠️ Pratinjau judul dari browser sedang gagal/dibatasi. Anda tetap bisa langsung menekan tombol kuning <strong>🔄 Grab & Kirim Berita Sekarang</strong> di atas untuk memproses lewat server GitHub.</div>`;
       return;
     }
 
     kumpulan.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-    box.innerHTML = kumpulan.slice(0, 24).map((item) => {
-      const safeUrl = item.link.replace(/'/g, "\\'");
-      return `
-        <div class="news-card">
-          <div>
-            <div class="news-meta">${item.media} ${item.pubDate ? "• " + item.pubDate : ""}</div>
-            <div class="news-title"><a href="${item.link}" target="_blank" rel="noopener">${item.judul}</a></div>
-          </div>
-          <button class="btn-primary btn-sm" style="width:auto;" onclick="kirimUrlManual('${safeUrl}')">🎬 Jadikan Video</button>
+    lastRadarItems = kumpulan.slice(0, 40);
+
+    box.innerHTML = lastRadarItems.map((item, idx) => `
+      <div class="news-card">
+        <div>
+          <div class="news-meta">${escHtml(item.media)} • ${escHtml(item.kota)} ${item.pubDate ? "• " + escHtml(item.pubDate) : ""}</div>
+          <div class="news-title"><a href="${escHtml(item.link)}" target="_blank" rel="noopener">${escHtml(item.judul)}</a></div>
         </div>
-      `;
-    }).join("");
+        <button class="btn-primary btn-sm" style="width:auto;" onclick="kirimDariRadar(${idx})">🎬 Jadikan Video</button>
+      </div>
+    `).join("");
   }
 
   async function muatRuns() {
@@ -596,8 +1059,8 @@
         const waktu = new Date(r.created_at).toLocaleString("id-ID");
         return `
           <div class="run-row">
-            <div><strong>#${r.run_number}</strong> • ${waktu} (${r.event})</div>
-            <div><span class="pill ${pillClass}">${label.toUpperCase()}</span></div>
+            <div><strong>#${r.run_number}</strong> • ${escHtml(waktu)} (${escHtml(r.event)})</div>
+            <div><span class="pill ${pillClass}">${escHtml(label.toUpperCase())}</span></div>
           </div>
         `;
       }).join("");
@@ -615,7 +1078,7 @@
       const topik = (data.topik || []).slice().reverse();
       document.getElementById("countRiwayat").textContent = topik.length;
       const ul = document.getElementById("listRiwayat");
-      ul.innerHTML = topik.length ? topik.map(t => `<li>${t}</li>`).join("") : "<li>Belum ada riwayat berita tersimpan.</li>";
+      ul.innerHTML = topik.length ? topik.map(t => `<li>${escHtml(t)}</li>`).join("") : "<li>Belum ada riwayat berita tersimpan.</li>";
     } catch (e) {
       riwayatSha = null;
       document.getElementById("countRiwayat").textContent = "0";
@@ -653,6 +1116,7 @@
   }
 
   window.addEventListener("DOMContentLoaded", () => {
+    perbaruiDropdownKota();
     const saved = localStorage.getItem("botbrita_creds");
     if (saved) {
       const c = JSON.parse(saved);
