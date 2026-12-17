@@ -3,386 +3,1194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Bot Berita Viral</title>
+  <title>Panel Berita Viral</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #181b24;
-      --card-alt: #202430;
-      --border: #2c3142;
-      --red: #b91c1c;
-      --red-hover: #991b1b;
-      --gold: #facc15;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --green: #10b981;
-      --blue: #38bdf8;
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --primary-border: #fecaca;
+      --green: #059669;
+      --green-hover: #047857;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --amber-text: #92400e;
+      --amber-soft: #fffbeb;
+      --amber-border: #fcd34d;
+      --sidebar-w: 260px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 940px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    h1 { margin: 0; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
-    .badge { background: var(--red); color: #fff; font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.5px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
-    .card h2 { margin: 0 0 12px 0; font-size: 1.06rem; color: #fff; }
-    .hero-grab { background: linear-gradient(135deg, #271316 0%, #181b24 100%); border: 1px solid #7f1d1d; }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ========== LAYOUT UTAMA (SIDEBAR KIRI + KONTEN KANAN) ========== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 18px 18px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .sidebar-close {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 12px 6px 12px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-icon {
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .nav-item.active .nav-badge {
+      background: #fee2e2;
+      color: var(--primary);
+    }
+
+    .sidebar-footer {
+      padding: 14px 14px 16px 14px;
+      border-top: 1px solid var(--border);
+      background: #fcfcfd;
+    }
+
+    .conn-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .conn-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .status-dot.connected {
+      background: var(--green);
+      box-shadow: 0 0 0 3px #d1fae5;
+    }
+
+    .status-dot.error {
+      background: #dc2626;
+      box-shadow: 0 0 0 3px #fee2e2;
+    }
+
+    .conn-meta {
+      overflow: hidden;
+    }
+
+    .conn-meta strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conn-meta span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      z-index: 40;
+    }
+
+    .sidebar-overlay.open {
+      display: block;
+    }
+
+    /* ========== AREA KONTEN UTAMA ========== */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .page-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .content {
+      padding: 24px 28px 40px 28px;
+      max-width: 1020px;
+      width: 100%;
+    }
+
+    /* ========== KARTU & KOMPONEN ========== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-header h2 {
+      margin: 0;
+    }
+
+    .hero-grab {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 65%);
+      border: 1px solid var(--primary-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; align-items: end; }
-    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 0.7fr 1.6fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 12px; align-items: end; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 0.65fr 1.65fr; gap: 12px; }
     .grid-url-test { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
-    @media (max-width: 720px) {
-      .grid-2, .grid-3, .grid-4, .grid-url-test { grid-template-columns: 1fr; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
     }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-alt); color: var(--text); font-size: 0.9rem; }
-    input:focus, select:focus { outline: none; border-color: var(--gold); }
-    button { padding: 10px 16px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.15s; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--red); color: #fff; width: 100%; font-size: 0.95rem; padding: 12px; }
-    .btn-primary:hover:not(:disabled) { background: var(--red-hover); }
-    .btn-gold { background: var(--gold); color: #111827; width: 100%; font-size: 0.95rem; padding: 11px 16px; font-weight: 700; }
-    .btn-gold:hover:not(:disabled) { background: #eab308; }
-    .btn-green { background: #059669; color: #fff; width: 100%; font-size: 0.95rem; padding: 11px 16px; }
-    .btn-green:hover:not(:disabled) { background: #047857; }
-    .btn-secondary { background: var(--card-alt); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover:not(:disabled) { border-color: var(--muted); }
-    .btn-danger { background: #3f1515; color: #fca5a5; border: 1px solid #7f1d1d; }
-    .btn-danger:hover:not(:disabled) { background: #5c1919; }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; white-space: nowrap; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 8px; }
-    .tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input::placeholder { color: #94a3b8; }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.89rem;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      font-size: 0.94rem;
+      padding: 11px 16px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+      width: 100%;
+      font-size: 0.94rem;
+      padding: 11px 16px;
+    }
+    .btn-green:hover:not(:disabled) { background: var(--green-hover); }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-subtle); }
+
+    .btn-danger {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .btn-danger:hover:not(:disabled) { background: #fee2e2; }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .btn-auto {
+      width: auto;
+    }
+
+    /* ========== PANEL & NOTIFIKASI ========== */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    .alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.88rem; display: none; }
-    .alert.ok { display: block; background: #064e3b; border: 1px solid #059669; color: #a7f3d0; }
-    .alert.err { display: block; background: #450a0a; border: 1px solid #b91c1c; color: #fecaca; }
-    .live-tracker { display: none; background: #1e2433; border: 1px solid #3b82f6; color: #dbeafe; padding: 12px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.88rem; }
-    .test-box { margin-top: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-alt); display: none; }
-    .test-box.ok { border-color: #059669; background: #0b241d; }
-    .test-box.warn { border-color: #b45309; background: #261b0b; }
-    .test-box.loading { border-color: #3b82f6; background: #161f33; }
-    .preview-list { margin: 10px 0 0 0; padding-left: 18px; font-size: 0.84rem; color: #e5e7eb; }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 9px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+    }
+    .alert.ok {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .alert.err {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .live-tracker {
+      display: none;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: #1e40af;
+      padding: 12px 15px;
+      border-radius: 9px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .koneksi-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      padding: 12px 16px;
+      border-radius: 9px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+    .unsaved-banner {
+      display: none;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 12px;
+    }
+
+    .state-box {
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      line-height: 1.45;
+    }
+    .state-box.loading {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: #1e40af;
+    }
+    .state-box.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .test-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: none;
+      font-size: 0.86rem;
+    }
+    .test-box.ok {
+      border-color: #6ee7b7;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .test-box.warn {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+    .test-box.loading {
+      border-color: #93c5fd;
+      background: var(--blue-soft);
+      color: #1e40af;
+    }
+
+    .preview-list {
+      margin: 10px 0 0 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
     .preview-list li { margin-bottom: 5px; }
-    .rss-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card-alt); padding: 11px 13px; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); flex-wrap: wrap; }
+
+    /* ========== DAFTAR MEDIA, RADAR, RUNS, RIWAYAT ========== */
+    .rss-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fcfcfd;
+      padding: 12px 14px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .rss-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+    }
+
     .rss-info { flex: 1; min-width: 220px; overflow: hidden; }
-    .rss-info strong { font-size: 0.92rem; }
-    .rss-url { display: block; font-size: 0.76rem; color: var(--muted); word-break: break-all; margin-top: 3px; }
-    .city-pill { display: inline-block; background: #1e293b; color: var(--blue); border: 1px solid #334155; font-size: 0.7rem; padding: 2px 7px; border-radius: 99px; margin-left: 6px; font-weight: 600; }
-    .rss-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .maks-mini { width: 68px; padding: 6px 8px; font-size: 0.8rem; text-align: center; }
-    .news-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card-alt); border: 1px solid var(--border); padding: 11px 14px; border-radius: 8px; margin-bottom: 8px; }
-    .news-meta { font-size: 0.75rem; color: var(--gold); font-weight: 600; margin-bottom: 3px; }
-    .news-title { font-size: 0.9rem; color: #fff; line-height: 1.35; }
-    .news-title a { color: #fff; text-decoration: none; }
-    .news-title a:hover { text-decoration: underline; }
-    .run-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--card-alt); border-radius: 8px; margin-bottom: 8px; font-size: 0.85rem; }
-    .pill { padding: 3px 8px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; }
-    .pill-success { background: #065f46; color: #6ee7b7; }
-    .pill-failure { background: #7f1d1d; color: #fca5a5; }
-    .pill-running { background: #78350f; color: #fde68a; }
-    .unsaved-banner { display: none; background: #422006; border: 1px solid #d97706; color: #fde68a; padding: 9px 12px; border-radius: 8px; font-size: 0.83rem; margin-bottom: 12px; }
-    ul.riwayat-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.85rem; max-height: 240px; overflow-y: auto; }
-    ul.riwayat-list li { margin-bottom: 6px; }
-    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .rss-info strong { font-size: 0.92rem; color: var(--text); }
+    .rss-url {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      word-break: break-all;
+      margin-top: 3px;
+    }
+
+    .city-pill {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      font-size: 0.71rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .rss-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .maks-mini {
+      width: 68px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    .news-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+    }
+    .news-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .news-meta {
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .news-title {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--primary); text-decoration: underline; }
+
+    .run-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .pill-success { background: #dcfce7; color: #166534; }
+    .pill-failure { background: #fee2e2; color: #991b1b; }
+    .pill-running { background: #fef3c7; color: #92400e; }
+
+    ul.riwayat-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    ul.riwayat-list li {
+      margin-bottom: 7px;
+      line-height: 1.4;
+    }
+
+    .hint {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .muted-text {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* ========== RESPONSIF TABLET & HP ========== */
+    @media (max-width: 980px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-close {
+        display: inline-flex;
+      }
+      .main-area {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .topbar {
+        padding: 12px 16px;
+      }
+      .content {
+        padding: 16px 16px 36px 16px;
+      }
+      .grid-2, .grid-3, .grid-4, .grid-url-test {
+        grid-template-columns: 1fr;
+      }
+      .news-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .news-card button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <h1>🎬 Mesin Berita Viral <span class="badge">CONTROL PANEL</span></h1>
-    <button class="btn-secondary btn-sm" onclick="muatSemuaData()">🔄 Sinkronkan Data</button>
-  </header>
+<div class="app-shell">
+  <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
 
-  <div id="alertBox" class="alert"></div>
-
-  <!-- KONEKSI GITHUB -->
-  <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0;">🔑 Koneksi Repository GitHub</h2>
-      <span id="statusKoneksiBadge" style="font-size:0.78rem; color:var(--muted);">Belum terhubung</span>
+  <!-- SIDEBAR NAVIGASI KIRI -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-title">
+        <span class="brand-icon">🎬</span>
+        <span>
+          Panel Berita
+          <span class="brand-sub">Mesin Video Otomatis</span>
+        </span>
+      </div>
+      <button type="button" class="sidebar-close" onclick="toggleSidebar(false)" aria-label="Tutup menu">✕</button>
     </div>
-    <div class="grid-4">
-      <div>
-        <label>Username GitHub</label>
-        <input type="text" id="ghOwner" value="masmasngonten" />
-      </div>
-      <div>
-        <label>Nama Repository Mesin</label>
-        <input type="text" id="ghRepo" value="botbrita" />
-      </div>
-      <div>
-        <label>Branch</label>
-        <input type="text" id="ghBranch" value="main" />
-      </div>
-      <div>
-        <label>GitHub Token (PAT)</label>
-        <input type="password" id="ghToken" placeholder="github_pat_..." />
-      </div>
+
+    <nav class="sidebar-nav" aria-label="Menu Utama">
+      <div class="nav-label">Utama</div>
+      <button type="button" class="nav-item active" data-tab="tabGrab" onclick="bukaTab('tabGrab', this)">
+        <span class="nav-item-left"><span class="nav-icon">⚡</span><span>Grab Cepat</span></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabMedia" onclick="bukaTab('tabMedia', this)">
+        <span class="nav-item-left"><span class="nav-icon">📰</span><span>Media & Test RSS</span></span>
+        <span id="sidebarMediaCount" class="nav-badge">0</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabRadar" onclick="bukaTab('tabRadar', this)">
+        <span class="nav-item-left"><span class="nav-icon">📡</span><span>Radar Berita</span></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabManual" onclick="bukaTab('tabManual', this)">
+        <span class="nav-item-left"><span class="nav-icon">🎯</span><span>Input URL Bebas</span></span>
+      </button>
+
+      <div class="nav-label">Sistem</div>
+      <button type="button" class="nav-item" data-tab="tabConfig" onclick="bukaTab('tabConfig', this)">
+        <span class="nav-item-left"><span class="nav-icon">⚙️</span><span>Pengaturan Sistem</span></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabRiwayat" onclick="bukaTab('tabRiwayat', this)">
+        <span class="nav-item-left"><span class="nav-icon">🗂️</span><span>Riwayat & Log</span></span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabKoneksi" onclick="bukaTab('tabKoneksi', this)">
+        <span class="nav-item-left"><span class="nav-icon">🔑</span><span>Koneksi GitHub</span></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="conn-card" onclick="bukaTab('tabKoneksi')">
+        <span id="statusDot" class="status-dot"></span>
+        <span class="conn-meta">
+          <strong id="statusKoneksiSidebar">Belum Terhubung</strong>
+          <span>botbrita · klik untuk atur</span>
+        </span>
+      </button>
     </div>
-    <div style="margin-top: 10px;">
-      <button class="btn-secondary btn-sm" onclick="simpanKoneksi()">Simpan Token & Hubungkan</button>
-    </div>
-  </div>
+  </aside>
 
-  <!-- PANEL UTAMA GRAB MANUAL -->
-  <div class="card hero-grab">
-    <h2>⚡ Refresh Manual & Grab Berita Terbaru Sekarang</h2>
-    <p style="margin:0 0 14px 0; font-size:0.84rem; color:#d1d5db;">
-      Perintahkan mesin menyisir seluruh media nasional & lokal yang aktif, merender video, dan mengirimkannya ke Telegram tanpa menunggu jadwal.
-    </p>
-    <div class="grid-3">
-      <div>
-        <label>Target Jumlah Video (Sekali Grab)</label>
-        <select id="grabJumlah">
-          <option value="">Sesuai Pengaturan (config.json)</option>
-          <option value="1">1 Video</option>
-          <option value="2">2 Video</option>
-          <option value="3">3 Video</option>
-          <option value="5">5 Video</option>
-          <option value="8">8 Video</option>
-          <option value="10">10 Video</option>
-        </select>
-      </div>
-      <div>
-        <label>Suara Narator</label>
-        <select id="grabSuara">
-          <option value="ACAK">Acak (Otomatis)</option>
-          <option value="Fenrir">Fenrir (Cowok - Tegas)</option>
-          <option value="Puck">Puck (Cowok - Energik)</option>
-          <option value="Kore">Kore (Cewek - Jernih)</option>
-          <option value="Aoede">Aoede (Cewek - Hangat)</option>
-        </select>
-      </div>
-      <div>
-        <button class="btn-gold" onclick="grabBeritaSekarang()">🔄 Grab & Kirim Berita Sekarang</button>
-      </div>
-    </div>
-    <div id="liveTracker" class="live-tracker"></div>
-  </div>
-
-  <!-- NAVIGASI TAB -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="bukaTab('tabMedia', this)">📰 Media Lokal & Test RSS</button>
-    <button class="tab-btn" onclick="bukaTab('tabRadar', this)">📡 Radar Berita</button>
-    <button class="tab-btn" onclick="bukaTab('tabManual', this)">🎯 Input URL Bebas</button>
-    <button class="tab-btn" onclick="bukaTab('tabConfig', this)">⚙️ Pengaturan & Log</button>
-  </div>
-
-  <!-- TAB 1: TAMBAH, TEST RSS & DAFTAR MEDIA LOKAL -->
-  <div id="tabMedia" class="tab-panel active">
-    <div class="card">
-      <h2>➕ Tambah & Test Media Lokal / Nasional</h2>
-      <p class="hint" style="margin-top:-6px; margin-bottom:14px;">
-        Tempel alamat situs berita kota (Surabaya, Semarang, Bandung, Bogor, dll.) atau langsung link RSS-nya. Dashboard akan otomatis mencoba mencari & menguji RSS yang tersedia.
-      </p>
-
-      <div class="grid-url-test">
+  <!-- AREA KONTEN KANAN -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle" onclick="toggleSidebar(true)" aria-label="Buka menu">☰</button>
         <div>
-          <label>URL Situs Berita atau Link RSS</label>
-          <input type="url" id="testMediaUrl" placeholder="Contoh: https://namamedialokal.co.id atau https://.../rss" />
-        </div>
-        <div>
-          <button type="button" class="btn-gold" id="btnTestRss" style="width:auto; padding:10px 20px;" onclick="testUrlRss()">🧪 Test & Cari RSS</button>
+          <h1 id="pageTitleHeading" class="page-title">Grab Cepat</h1>
+          <p class="page-subtitle">Kontrol grab berita nasional & lokal langsung ke Telegram</p>
         </div>
       </div>
+      <button type="button" class="btn-secondary btn-sm" onclick="muatSemuaData()">🔄 Sinkronkan</button>
+    </header>
 
-      <div id="testResultBox" class="test-box"></div>
+    <main class="content">
+      <div id="alertBox" class="alert"></div>
+      <div id="liveTracker" class="live-tracker"></div>
 
-      <!-- FORM KONFIRMASI MASUKKAN KE DAFTAR GRAB -->
-      <div id="addMediaForm" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div>
-            <label>Nama Media</label>
-            <input type="text" id="addMediaNama" placeholder="Contoh: Suara Surabaya" />
-          </div>
-          <div>
-            <label>Kota / Wilayah</label>
-            <input type="text" id="addMediaKota" list="kotaPresets" placeholder="Surabaya / Semarang / Bandung / Bogor..." />
-            <datalist id="kotaPresets">
-              <option value="Nasional"></option>
-              <option value="Surabaya"></option>
-              <option value="Semarang"></option>
-              <option value="Bandung"></option>
-              <option value="Bogor"></option>
-              <option value="Yogyakarta"></option>
-              <option value="Solo"></option>
-              <option value="Malang"></option>
-              <option value="Banyuwangi"></option>
-              <option value="Jember"></option>
-              <option value="Medan"></option>
-              <option value="Makassar"></option>
-              <option value="Denpasar"></option>
-              <option value="Jawa Timur"></option>
-              <option value="Jawa Tengah"></option>
-              <option value="Jawa Barat"></option>
-            </datalist>
+      <div id="koneksiBanner" class="koneksi-banner">
+        <span>🔑 <strong>GitHub Token belum terhubung.</strong> Masukkan token PAT Anda satu kali agar panel dapat mengambil konfigurasi dan memicu render video.</span>
+        <button type="button" class="btn-secondary btn-sm" onclick="bukaTab('tabKoneksi')">Atur Koneksi</button>
+      </div>
+
+      <!-- TAB 1: GRAB CEPAT (BERANDA) -->
+      <section id="tabGrab" class="tab-panel active">
+        <div class="card hero-grab">
+          <h2>⚡ Refresh Manual & Grab Berita Terbaru</h2>
+          <p class="muted-text" style="margin: -4px 0 16px 0; color: var(--text-secondary);">
+            Perintahkan mesin menyisir seluruh media nasional & lokal yang aktif, merender video, dan mengirimkannya ke Telegram tanpa menunggu jadwal.
+          </p>
+          <div class="grid-3">
+            <div>
+              <label for="grabJumlah">Target Jumlah Video (Sekali Grab)</label>
+              <select id="grabJumlah">
+                <option value="">Sesuai Pengaturan (config.json)</option>
+                <option value="1">1 Video</option>
+                <option value="2">2 Video</option>
+                <option value="3">3 Video</option>
+                <option value="5">5 Video</option>
+                <option value="8">8 Video</option>
+                <option value="10">10 Video</option>
+              </select>
+            </div>
+            <div>
+              <label for="grabSuara">Suara Narator</label>
+              <select id="grabSuara">
+                <option value="ACAK">Acak (Otomatis)</option>
+                <option value="Fenrir">Fenrir (Cowok - Tegas)</option>
+                <option value="Puck">Puck (Cowok - Energik)</option>
+                <option value="Kore">Kore (Cewek - Jernih)</option>
+                <option value="Aoede">Aoede (Cewek - Hangat)</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" class="btn-primary" onclick="grabBeritaSekarang()">🔄 Grab & Kirim Berita Sekarang</button>
+            </div>
           </div>
         </div>
-        <div class="grid-2" style="margin-bottom:14px;">
-          <div>
-            <label>URL RSS yang Akan Di-Grab</label>
-            <input type="url" id="addMediaRss" placeholder="https://.../rss" />
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Media Aktif</div>
+            <div class="stat-value"><span id="statMediaAktif">0</span><span style="font-size:0.9rem; color:var(--muted); font-weight:500;"> / <span id="statMediaTotal">0</span></span></div>
+            <div class="stat-note">Sumber nasional & lokal</div>
           </div>
-          <div>
-            <label>Maksimal Berita Diambil per Grab (Media Ini)</label>
-            <input type="number" id="addMediaMaks" min="1" max="30" value="10" />
+          <div class="stat-card">
+            <div class="stat-label">Target per Grab</div>
+            <div id="statTargetVideo" class="stat-value">3</div>
+            <div class="stat-note">Video otomatis / eksekusi</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Topik Tersimpan</div>
+            <div id="statRiwayat" class="stat-value">0</div>
+            <div class="stat-note">Memori anti-duplikat</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Proses Terakhir</div>
+            <div id="statLastRun" class="stat-value" style="font-size:1.05rem;">—</div>
+            <div class="stat-note">Status GitHub Actions</div>
           </div>
         </div>
-        <button type="button" class="btn-green" onclick="masukkanMediaKeDaftar()">➕ Masukkan ke Daftar Media Grab & Simpan</button>
-      </div>
-    </div>
 
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <div>
-          <h2 style="margin:0;">📋 Daftar Media yang Di-Grab (<span id="countMedia">0</span> media)</h2>
-          <span class="hint">Atur aktif/nonaktif atau batas berita yang diambil tiap media dalam satu kali grab.</span>
+        <div class="card">
+          <div class="card-header">
+            <h2>📡 Eksekusi Terbaru</h2>
+            <button type="button" class="btn-secondary btn-sm" onclick="bukaTab('tabRiwayat')">Lihat Semua Log</button>
+          </div>
+          <div id="listRunsMini"><div class="state-box">Hubungkan GitHub Token terlebih dahulu untuk melihat riwayat eksekusi.</div></div>
         </div>
-        <select id="filterKotaMedia" style="width:auto; min-width:150px;" onchange="renderRssList()">
-          <option value="SEMUA">Semua Wilayah</option>
-        </select>
-      </div>
+      </section>
 
-      <div id="unsavedBanner" class="unsaved-banner">
-        ⚠️ Ada perubahan pada daftar media yang belum disimpan ke GitHub. Klik tombol <strong>💾 Simpan Perubahan Daftar Media</strong> di bawah.
-      </div>
+      <!-- TAB 2: MEDIA LOKAL & TEST RSS -->
+      <section id="tabMedia" class="tab-panel">
+        <div class="card">
+          <h2>➕ Tambah & Test Media Lokal / Nasional</h2>
+          <p class="hint" style="margin-top: -6px; margin-bottom: 14px;">
+            Tempel alamat situs berita kota (Surabaya, Semarang, Bandung, Bogor, dll.) atau langsung link RSS-nya. Panel akan otomatis mencoba mencari & menguji RSS yang tersedia.
+          </p>
 
-      <div id="listRss"></div>
+          <div class="grid-url-test">
+            <div>
+              <label for="testMediaUrl">URL Situs Berita atau Link RSS</label>
+              <input type="url" id="testMediaUrl" placeholder="Contoh: https://namamedialokal.co.id atau https://.../rss" />
+            </div>
+            <div>
+              <button type="button" class="btn-primary btn-auto" id="btnTestRss" style="padding:10px 20px;" onclick="testUrlRss()">🧪 Test & Cari RSS</button>
+            </div>
+          </div>
 
-      <div style="margin-top:14px;">
-        <button type="button" class="btn-primary" onclick="simpanConfigKeGithub()">💾 Simpan Perubahan Daftar Media</button>
-      </div>
-    </div>
-  </div>
+          <div id="testResultBox" class="test-box"></div>
 
-  <!-- TAB 2: RADAR LIVE HEADLINE -->
-  <div id="tabRadar" class="tab-panel">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <div>
-          <h2 style="margin:0;">📡 Radar Judul Berita Terkini</h2>
-          <span class="hint">Tarik judul terbaru langsung dari seluruh media aktif (nasional & lokal) untuk dipilih manual.</span>
+          <div id="addMediaForm" style="display:none; margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div>
+                <label for="addMediaNama">Nama Media</label>
+                <input type="text" id="addMediaNama" placeholder="Contoh: Suara Surabaya" />
+              </div>
+              <div>
+                <label for="addMediaKota">Kota / Wilayah</label>
+                <input type="text" id="addMediaKota" list="kotaPresets" placeholder="Surabaya / Semarang / Bandung / Bogor..." />
+                <datalist id="kotaPresets">
+                  <option value="Nasional"></option>
+                  <option value="Surabaya"></option>
+                  <option value="Semarang"></option>
+                  <option value="Bandung"></option>
+                  <option value="Bogor"></option>
+                  <option value="Yogyakarta"></option>
+                  <option value="Solo"></option>
+                  <option value="Malang"></option>
+                  <option value="Banyuwangi"></option>
+                  <option value="Jember"></option>
+                  <option value="Medan"></option>
+                  <option value="Makassar"></option>
+                  <option value="Denpasar"></option>
+                  <option value="Jawa Timur"></option>
+                  <option value="Jawa Tengah"></option>
+                  <option value="Jawa Barat"></option>
+                </datalist>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div>
+                <label for="addMediaRss">URL RSS yang Akan Di-Grab</label>
+                <input type="url" id="addMediaRss" placeholder="https://.../rss" />
+              </div>
+              <div>
+                <label for="addMediaMaks">Maksimal Berita Diambil per Grab (Media Ini)</label>
+                <input type="number" id="addMediaMaks" min="1" max="30" value="10" />
+              </div>
+            </div>
+            <button type="button" class="btn-green" onclick="masukkanMediaKeDaftar()">➕ Masukkan ke Daftar Media Grab & Simpan</button>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <select id="radarFilterKota" style="width:auto; min-width:140px;">
-            <option value="SEMUA">Semua Wilayah</option>
-          </select>
-          <button class="btn-primary" style="width:auto; padding:10px 18px;" onclick="scanHeadlinesLive()">🔍 Grab Judul Sekarang</button>
-        </div>
-      </div>
-      <div id="radarResults">
-        <div style="color:var(--muted); font-size:0.86rem; padding:14px; background:var(--card-alt); border-radius:8px;">
-          Klik tombol <strong>🔍 Grab Judul Sekarang</strong> untuk menarik berita terbaru sesuai daftar media & batas maksimal per media Anda.
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- TAB 3: URL MANUAL BEBAS -->
-  <div id="tabManual" class="tab-panel">
-    <div class="card">
-      <h2>🎯 Buat Video dari Link Artikel Tertentu</h2>
-      <div style="margin-bottom: 14px;">
-        <label>URL Artikel Berita (Dari situs mana saja)</label>
-        <input type="url" id="manualUrl" placeholder="https://contohsitus.com/berita-hari-ini..." />
-      </div>
-      <div class="grid-2" style="margin-bottom: 16px;">
-        <div>
-          <label>Judul Khusus di Frame (Opsional - kosongkan agar dibuatkan AI)</label>
-          <input type="text" id="manualJudul" placeholder="Maksimal 7 kata..." />
-        </div>
-        <div>
-          <label>Pilih Suara Narator</label>
-          <select id="manualSuara">
-            <option value="ACAK">Acak (Sesuai Pengaturan)</option>
-            <option value="Fenrir">Fenrir (Cowok - Tegas)</option>
-            <option value="Puck">Puck (Cowok - Energik)</option>
-            <option value="Kore">Kore (Cewek - Jernih)</option>
-            <option value="Aoede">Aoede (Cewek - Hangat)</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn-primary" onclick="kirimUrlManual()">🚀 Buat & Kirim Video ke Telegram</button>
-    </div>
-  </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>📋 Daftar Media yang Di-Grab (<span id="countMedia">0</span> media)</h2>
+              <span class="hint">Atur aktif/nonaktif atau batas berita yang diambil tiap media dalam satu kali grab.</span>
+            </div>
+            <select id="filterKotaMedia" style="width:auto; min-width:160px;" onchange="renderRssList()">
+              <option value="SEMUA">Semua Wilayah</option>
+            </select>
+          </div>
 
-  <!-- TAB 4: PENGATURAN GLOBAL & RIWAYAT -->
-  <div id="tabConfig" class="tab-panel">
-    <div class="card">
-      <h2>⚙️ Pengaturan Mesin Grab & Tampilan Video</h2>
-      <div class="grid-2" style="margin-bottom: 14px;">
-        <div>
-          <label>Maksimal Video Dibuat per Sekali Grab</label>
-          <input type="number" id="cfgMaksVideo" min="1" max="10" value="3" />
-        </div>
-        <div>
-          <label>Default Maksimal Berita Diambil per Media (Sekali Grab)</label>
-          <input type="number" id="cfgMaksPerMedia" min="1" max="30" value="10" />
-        </div>
-      </div>
+          <div id="unsavedBanner" class="unsaved-banner">
+            ⚠️ Ada perubahan pada daftar media yang belum disimpan ke GitHub. Klik tombol <strong>💾 Simpan Perubahan Daftar Media</strong> di bawah.
+          </div>
 
-      <div class="grid-2" style="margin-bottom: 14px;">
-        <div>
-          <label>Syarat Seleksi Berita Viral / Lokal</label>
-          <select id="cfgMinMedia">
-            <option value="1">1 Media (Utamakan multi-media, boleh berita lokal unik)</option>
-            <option value="2">2 Media (Wajib diberitakan ≥2 media berbeda)</option>
-          </select>
+          <div id="listRss"></div>
+
+          <div style="margin-top:14px;">
+            <button type="button" class="btn-primary" onclick="simpanConfigKeGithub()">💾 Simpan Perubahan Daftar Media</button>
+          </div>
         </div>
-        <div>
-          <label>Teks Badge Atas (Frame Blur)</label>
-          <input type="text" id="cfgBadgeText" value="KABAR TERKINI" />
+      </section>
+
+      <!-- TAB 3: RADAR BERITA -->
+      <section id="tabRadar" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>📡 Radar Judul Berita Terkini</h2>
+              <span class="hint">Tarik judul terbaru langsung dari seluruh media aktif (nasional & lokal) untuk dipilih manual.</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="radarFilterKota" style="width:auto; min-width:150px;">
+                <option value="SEMUA">Semua Wilayah</option>
+              </select>
+              <button type="button" class="btn-primary btn-auto" style="padding:10px 18px;" onclick="scanHeadlinesLive()">🔍 Grab Judul Sekarang</button>
+            </div>
+          </div>
+          <div id="radarResults">
+            <div class="state-box">
+              Klik tombol <strong>🔍 Grab Judul Sekarang</strong> untuk menarik berita terbaru sesuai daftar media & batas maksimal per media Anda.
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="grid-2" style="margin-bottom: 14px;">
-        <div>
-          <label>Suara Default Jadwal Otomatis</label>
-          <select id="cfgSuaraDefault">
-            <option value="ACAK">Acak (2 Cowok / 2 Cewek)</option>
-            <option value="Fenrir">Fenrir (Cowok - Tegas)</option>
-            <option value="Puck">Puck (Cowok - Energik)</option>
-            <option value="Kore">Kore (Cewek - Jernih)</option>
-            <option value="Aoede">Aoede (Cewek - Hangat)</option>
-          </select>
+      <!-- TAB 4: INPUT URL BEBAS -->
+      <section id="tabManual" class="tab-panel">
+        <div class="card">
+          <h2>🎯 Buat Video dari Link Artikel Tertentu</h2>
+          <p class="hint" style="margin-top:-6px; margin-bottom:16px;">
+            Masukkan tautan artikel dari situs berita mana saja di luar daftar RSS untuk langsung diringkas, dinarasikan, dan dikirim ke Telegram.
+          </p>
+          <div style="margin-bottom: 14px;">
+            <label for="manualUrl">URL Artikel Berita</label>
+            <input type="url" id="manualUrl" placeholder="https://contohsitus.com/berita-hari-ini..." />
+          </div>
+          <div class="grid-2" style="margin-bottom: 18px;">
+            <div>
+              <label for="manualJudul">Judul Khusus di Frame (Opsional)</label>
+              <input type="text" id="manualJudul" placeholder="Maksimal 7 kata (kosongkan agar dibuat AI)" />
+            </div>
+            <div>
+              <label for="manualSuara">Pilih Suara Narator</label>
+              <select id="manualSuara">
+                <option value="ACAK">Acak (Sesuai Pengaturan)</option>
+                <option value="Fenrir">Fenrir (Cowok - Tegas)</option>
+                <option value="Puck">Puck (Cowok - Energik)</option>
+                <option value="Kore">Kore (Cewek - Jernih)</option>
+                <option value="Aoede">Aoede (Cewek - Hangat)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" onclick="kirimUrlManual()">🚀 Buat & Kirim Video ke Telegram</button>
         </div>
-        <div>
-          <label>Kecepatan Zoom Foto</label>
-          <select id="cfgZoom">
-            <option value="0.00015">Lambat & Elegan (0.00015)</option>
-            <option value="0.00025" selected>Normal & Halus (0.00025)</option>
-            <option value="0.00040">Lebih Cepat (0.00040)</option>
-          </select>
+      </section>
+
+      <!-- TAB 5: PENGATURAN SISTEM -->
+      <section id="tabConfig" class="tab-panel">
+        <div class="card">
+          <h2>⚙️ Pengaturan Mesin Grab & Tampilan Video</h2>
+          <div class="grid-2" style="margin-bottom: 14px;">
+            <div>
+              <label for="cfgMaksVideo">Maksimal Video Dibuat per Sekali Grab</label>
+              <input type="number" id="cfgMaksVideo" min="1" max="10" value="3" />
+            </div>
+            <div>
+              <label for="cfgMaksPerMedia">Default Maksimal Berita Diambil per Media</label>
+              <input type="number" id="cfgMaksPerMedia" min="1" max="30" value="10" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 14px;">
+            <div>
+              <label for="cfgMinMedia">Syarat Seleksi Berita Viral / Lokal</label>
+              <select id="cfgMinMedia">
+                <option value="1">1 Media (Utamakan multi-media, boleh berita lokal unik)</option>
+                <option value="2">2 Media (Wajib diberitakan ≥2 media berbeda)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgBadgeText">Teks Badge Atas (Frame Blur)</label>
+              <input type="text" id="cfgBadgeText" value="KABAR TERKINI" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 14px;">
+            <div>
+              <label for="cfgSuaraDefault">Suara Default Jadwal Otomatis</label>
+              <select id="cfgSuaraDefault">
+                <option value="ACAK">Acak (2 Cowok / 2 Cewek)</option>
+                <option value="Fenrir">Fenrir (Cowok - Tegas)</option>
+                <option value="Puck">Puck (Cowok - Energik)</option>
+                <option value="Kore">Kore (Cewek - Jernih)</option>
+                <option value="Aoede">Aoede (Cewek - Hangat)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgZoom">Kecepatan Zoom Foto</label>
+              <select id="cfgZoom">
+                <option value="0.00015">Lambat & Elegan (0.00015)</option>
+                <option value="0.00025" selected>Normal & Halus (0.00025)</option>
+                <option value="0.00040">Lebih Cepat (0.00040)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <label for="cfgNotifKosong">Notifikasi Telegram Jika Tidak Ada Berita Baru</label>
+            <select id="cfgNotifKosong">
+              <option value="true">Aktif (Kirim Laporan Status)</option>
+              <option value="false">Nonaktif (Diam Saja)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="simpanConfigKeGithub()">💾 Simpan Semua Pengaturan</button>
         </div>
-      </div>
+      </section>
 
-      <div style="margin-bottom: 16px;">
-        <label>Notifikasi Telegram Jika Tidak Ada Berita Baru</label>
-        <select id="cfgNotifKosong">
-          <option value="true">Aktif (Kirim Laporan Status)</option>
-          <option value="false">Nonaktif (Diam Saja)</option>
-        </select>
-      </div>
+      <!-- TAB 6: RIWAYAT & LOG -->
+      <section id="tabRiwayat" class="tab-panel">
+        <div class="card">
+          <h2>📡 Riwayat Eksekusi Server (GitHub Actions)</h2>
+          <div id="listRuns"><div class="state-box">Masukkan GitHub Token di menu Koneksi GitHub untuk melihat status proses.</div></div>
+        </div>
 
-      <button class="btn-primary" onclick="simpanConfigKeGithub()">💾 Simpan Semua Pengaturan</button>
-    </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>🗂️ Memori Anti-Dobel (<span id="countRiwayat">0</span> topik)</h2>
+            <button type="button" class="btn-danger btn-sm" onclick="resetRiwayatGithub()">🗑️ Reset Memori Riwayat</button>
+          </div>
+          <ul id="listRiwayat" class="riwayat-list">
+            <li>Belum dimuat.</li>
+          </ul>
+        </div>
+      </section>
 
-    <div class="card">
-      <h2>📡 Riwayat Eksekusi Server (GitHub Actions)</h2>
-      <div id="listRuns"><span style="color:var(--muted); font-size:0.86rem;">Masukkan GitHub Token di atas untuk melihat status proses.</span></div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <h2 style="margin:0;">🗂️ Memori Anti-Dobel (<span id="countRiwayat">0</span> topik)</h2>
-        <button class="btn-danger btn-sm" onclick="resetRiwayatGithub()">🗑️ Reset Memori Riwayat</button>
-      </div>
-      <ul id="listRiwayat" class="riwayat-list">
-        <li>Belum dimuat.</li>
-      </ul>
-    </div>
+      <!-- TAB 7: KONEKSI GITHUB -->
+      <section id="tabKoneksi" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>🔑 Koneksi Repository GitHub</h2>
+              <span class="hint">Token hanya disimpan di penyimpanan lokal browser perangkat Anda.</span>
+            </div>
+            <span id="statusKoneksiBadge" class="muted-text">Belum terhubung</span>
+          </div>
+          <div class="grid-4" style="margin-bottom: 16px;">
+            <div>
+              <label for="ghOwner">Username GitHub</label>
+              <input type="text" id="ghOwner" value="masmasngonten" />
+            </div>
+            <div>
+              <label for="ghRepo">Nama Repository Mesin</label>
+              <input type="text" id="ghRepo" value="botbrita" />
+            </div>
+            <div>
+              <label for="ghBranch">Branch</label>
+              <input type="text" id="ghBranch" value="main" />
+            </div>
+            <div>
+              <label for="ghToken">GitHub Token (PAT)</label>
+              <input type="password" id="ghToken" placeholder="github_pat_..." />
+            </div>
+          </div>
+          <button type="button" class="btn-primary btn-auto" style="padding:11px 22px;" onclick="simpanKoneksi()">Simpan Token & Hubungkan</button>
+        </div>
+      </section>
+    </main>
   </div>
 </div>
 
@@ -393,6 +1201,16 @@
   let pollTimer = null;
   let lastRadarItems = [];
   let mediaDirty = false;
+
+  const TAB_TITLES = {
+    tabGrab: "Grab Cepat",
+    tabMedia: "Media & Test RSS",
+    tabRadar: "Radar Berita",
+    tabManual: "Input URL Bebas",
+    tabConfig: "Pengaturan Sistem",
+    tabRiwayat: "Riwayat & Log",
+    tabKoneksi: "Koneksi GitHub"
+  };
 
   const DEFAULT_RSS_FALLBACK = [
     { nama: "CNN Indonesia", kota: "Nasional", url: "https://www.cnnindonesia.com/nasional/rss", maks_ambil: 10, aktif: true },
@@ -412,6 +1230,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function toggleSidebar(open) {
+    const sb = document.getElementById("sidebar");
+    const ov = document.getElementById("sidebarOverlay");
+    const shouldOpen = typeof open === "boolean" ? open : !sb.classList.contains("open");
+    sb.classList.toggle("open", shouldOpen);
+    ov.classList.toggle("open", shouldOpen);
+  }
+
   function tampilAlert(pesan, tipe = "ok") {
     const el = document.getElementById("alertBox");
     el.textContent = pesan;
@@ -424,16 +1250,48 @@
     }, 6500);
   }
 
-  function bukaTab(idTab, btn) {
+  function bukaTab(idTab, btn = null) {
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById(idTab).classList.add("active");
-    btn.classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+
+    const panel = document.getElementById(idTab);
+    if (panel) panel.classList.add("active");
+
+    const targetBtn = btn || document.querySelector(`.nav-item[data-tab="${idTab}"]`);
+    if (targetBtn) targetBtn.classList.add("active");
+
+    document.getElementById("pageTitleHeading").textContent = TAB_TITLES[idTab] || "Panel Berita";
+    toggleSidebar(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function setMediaDirty(dirty) {
     mediaDirty = dirty;
     document.getElementById("unsavedBanner").style.display = dirty ? "block" : "none";
+  }
+
+  function setStatusKoneksi(state) {
+    const badge = document.getElementById("statusKoneksiBadge");
+    const sidebarText = document.getElementById("statusKoneksiSidebar");
+    const dot = document.getElementById("statusDot");
+    const banner = document.getElementById("koneksiBanner");
+
+    dot.className = "status-dot";
+    if (state === "ok") {
+      dot.classList.add("connected");
+      sidebarText.textContent = "Terhubung";
+      badge.innerHTML = "<span style='color:#059669; font-weight:600;'>● Terhubung</span>";
+      banner.style.display = "none";
+    } else if (state === "err") {
+      dot.classList.add("error");
+      sidebarText.textContent = "Gagal Terhubung";
+      badge.innerHTML = "<span style='color:#dc2626; font-weight:600;'>● Gagal terhubung</span>";
+      banner.style.display = "flex";
+    } else {
+      sidebarText.textContent = "Belum Terhubung";
+      badge.textContent = "Belum terhubung";
+      banner.style.display = "flex";
+    }
   }
 
   function toBase64Unicode(str) {
@@ -456,6 +1314,10 @@
   function simpanKoneksi() {
     const c = getCreds();
     localStorage.setItem("botbrita_creds", JSON.stringify(c));
+    if (!c.token) {
+      setStatusKoneksi("idle");
+      return tampilAlert("GitHub Token belum diisi.", "err");
+    }
     tampilAlert("Kredensial tersimpan di browser. Menghubungkan ke repository...");
     muatSemuaData();
   }
@@ -485,6 +1347,17 @@
       return await fetch(url, { signal: ctrl.signal });
     } finally {
       clearTimeout(timer);
+    }
+  }
+
+  function updateStatMedia() {
+    const daftar = (currentConfig && Array.isArray(currentConfig.daftar_rss)) ? currentConfig.daftar_rss : [];
+    const aktif = daftar.filter(m => m.aktif !== false).length;
+    document.getElementById("statMediaAktif").textContent = aktif;
+    document.getElementById("statMediaTotal").textContent = daftar.length;
+    document.getElementById("sidebarMediaCount").textContent = aktif;
+    if (currentConfig) {
+      document.getElementById("statTargetVideo").textContent = currentConfig.jumlah_video_maks ?? 3;
     }
   }
 
@@ -601,26 +1474,23 @@
     const maksGlobal = parseInt(document.getElementById("cfgMaksPerMedia").value, 10) || 10;
 
     try {
-      // 1. Uji URL langsung
       box.innerHTML = "⏳ <strong>Langkah 1/3:</strong> Menguji apakah URL tersebut merupakan RSS valid...";
       let hasil = await cekFeedRss2Json(raw);
 
-      // 2. Auto-cari tag RSS di HTML situs
       if (!hasil) {
         box.innerHTML = "🔎 <strong>Langkah 2/3:</strong> URL bukan RSS langsung. Mencari link RSS di dalam halaman situs...";
         const linksHtml = await cariLinkRssDiHtml(raw);
         for (const kandidat of linksHtml) {
-          box.innerHTML = `🔎 <strong>Langkah 2/3:</strong> Menguji link RSS ditemukan: <span style="color:#fde68a;">${escHtml(kandidat)}</span>`;
+          box.innerHTML = `🔎 <strong>Langkah 2/3:</strong> Menguji link RSS ditemukan: <span style="color:#1d4ed8; font-weight:600;">${escHtml(kandidat)}</span>`;
           hasil = await cekFeedRss2Json(kandidat);
           if (hasil) break;
         }
       }
 
-      // 3. Coba pola alamat RSS umum
       if (!hasil) {
         const polaUmum = buatKandidatPolaRss(raw);
         for (let i = 0; i < polaUmum.length; i++) {
-          box.innerHTML = `🔎 <strong>Langkah 3/3:</strong> Menguji pola RSS umum (${i + 1}/${polaUmum.length}): <span style="color:#fde68a;">${escHtml(polaUmum[i])}</span>`;
+          box.innerHTML = `🔎 <strong>Langkah 3/3:</strong> Menguji pola RSS umum (${i + 1}/${polaUmum.length}): <span style="color:#1d4ed8; font-weight:600;">${escHtml(polaUmum[i])}</span>`;
           hasil = await cekFeedRss2Json(polaUmum[i]);
           if (hasil) break;
         }
@@ -629,37 +1499,34 @@
       if (hasil) {
         const jumlahTampil = Math.min(5, hasil.items.length);
         const listPreview = hasil.items.slice(0, jumlahTampil).map(it =>
-          `<li>${escHtml(it.title)} <span style="color:var(--muted); font-size:0.75rem;">${it.pubDate ? "(" + escHtml(it.pubDate) + ")" : ""}</span></li>`
+          `<li>${escHtml(it.title)} <span style="color:#64748b; font-size:0.76rem;">${it.pubDate ? "(" + escHtml(it.pubDate) + ")" : ""}</span></li>`
         ).join("");
 
         box.className = "test-box ok";
         box.innerHTML = `
-          <div style="font-weight:700; color:#6ee7b7; margin-bottom:6px;">
+          <div style="font-weight:700; color:#065f46; margin-bottom:6px;">
             ✅ RSS Valid & Siap Di-Grab! (${hasil.items.length} artikel terbaca saat test)
           </div>
-          <div style="font-size:0.83rem; color:#d1d5db;">
+          <div style="font-size:0.83rem; color:#334155;">
             <strong>URL RSS Terdeteksi:</strong> ${escHtml(hasil.rssUrl)}
           </div>
           <ul class="preview-list">${listPreview}</ul>
-          <div class="hint" style="margin-top:8px;">
+          <span class="hint" style="margin-top:8px;">
             Pratinjau di browser dapat dibatasi layanan pembaca RSS pihak ketiga; saat grab berjalan di server GitHub Actions, skrip mengambil langsung hingga batas maksimal berita yang Anda atur.
-          </div>
+          </span>
         `;
 
         document.getElementById("addMediaNama").value = hasil.title || namaBersihDariUrl(raw);
         document.getElementById("addMediaRss").value = hasil.rssUrl;
         document.getElementById("addMediaMaks").value = maksGlobal;
-        if (!document.getElementById("addMediaKota").value) {
-          document.getElementById("addMediaKota").value = "";
-        }
         form.style.display = "block";
       } else {
         box.className = "test-box warn";
         box.innerHTML = `
-          <div style="font-weight:700; color:#fde68a; margin-bottom:6px;">
+          <div style="font-weight:700; color:#92400e; margin-bottom:6px;">
             ⚠️ RSS Tidak Berhasil Ditemukan / Diuji dari Browser
           </div>
-          <div style="font-size:0.84rem; color:#e5e7eb; line-height:1.45;">
+          <div style="font-size:0.84rem; color:#334155; line-height:1.5;">
             Kemungkinan situs ini tidak menyediakan RSS publik, URL RSS-nya berada di alamat khusus (cek footer situs bertuliskan <em>RSS</em>), atau situs memblokir permintaan dari proxy browser.<br/>
             Jika Anda sudah tahu alamat RSS aslinya, Anda tetap bisa mengedit kolom <strong>URL RSS</strong> di bawah dan memasukkannya agar diuji langsung oleh server GitHub Actions.
           </div>
@@ -714,9 +1581,9 @@
 
     perbaruiDropdownKota();
     renderRssList();
+    updateStatMedia();
     setMediaDirty(true);
 
-    // Langsung simpan ke GitHub bila Token sudah terpasang
     if (getCreds().token) {
       const ok = await simpanConfigKeGithub(`✅ "${nama}" (${kota}, maks ${maks} berita/grab) berhasil ditambahkan & disimpan ke config.json!`);
       if (ok) {
@@ -725,15 +1592,15 @@
         document.getElementById("testResultBox").style.display = "none";
       }
     } else {
-      tampilAlert("Media ditambahkan ke layar. Isi GitHub Token di atas lalu simpan agar tersinkron ke server.", "err");
+      tampilAlert("Media ditambahkan ke layar. Isi GitHub Token di menu Koneksi GitHub lalu simpan agar tersinkron ke server.", "err");
     }
   }
 
   async function testUlangMediaDaftar(idx) {
     if (!currentConfig || !currentConfig.daftar_rss[idx]) return;
     const item = currentConfig.daftar_rss[idx];
+    bukaTab("tabMedia");
     document.getElementById("testMediaUrl").value = item.url;
-    window.scrollTo({ top: 0, behavior: "smooth" });
     await testUrlRss(item.url);
     document.getElementById("addMediaNama").value = item.nama;
     document.getElementById("addMediaKota").value = item.kota || "Umum";
@@ -776,12 +1643,13 @@
       document.getElementById("cfgNotifKosong").value = String(currentConfig.notif_kosong ?? true);
       document.getElementById("addMediaMaks").value = maksDef;
 
-      document.getElementById("statusKoneksiBadge").innerHTML = "<span style='color:#10b981;'>● Terhubung</span>";
+      setStatusKoneksi("ok");
       setMediaDirty(false);
       perbaruiDropdownKota();
       renderRssList();
+      updateStatMedia();
     } catch (e) {
-      document.getElementById("statusKoneksiBadge").innerHTML = "<span style='color:#f87171;'>● Gagal terhubung</span>";
+      setStatusKoneksi("err");
       console.warn("Config belum terbaca:", e.message);
     }
   }
@@ -800,7 +1668,7 @@
       .filter(({ item }) => filterKota === "SEMUA" || (item.kota || "Umum") === filterKota);
 
     if (itemsDenganIdx.length === 0) {
-      box.innerHTML = `<div style="color:var(--muted); font-size:0.86rem; padding:12px; background:var(--card-alt); border-radius:8px;">Belum ada media pada filter ini.</div>`;
+      box.innerHTML = `<div class="state-box">Belum ada media pada filter ini.</div>`;
       return;
     }
 
@@ -818,7 +1686,7 @@
         <div class="rss-actions">
           <span class="hint" style="margin:0;">Maks:</span>
           <input type="number" class="maks-mini" min="1" max="30" value="${escHtml(maks)}" title="Maksimal berita diambil per grab" onchange="ubahMaksMedia(${idx}, this.value)" />
-          <input type="checkbox" style="width:18px;height:18px;" title="Aktif / Nonaktif" ${item.aktif !== false ? "checked" : ""} onchange="toggleRss(${idx}, this.checked)" />
+          <input type="checkbox" style="width:18px;height:18px;accent-color:#b91c1c;" title="Aktif / Nonaktif" ${item.aktif !== false ? "checked" : ""} onchange="toggleRss(${idx}, this.checked)" />
           <button type="button" class="btn-secondary btn-sm" onclick="testUlangMediaDaftar(${idx})">Test</button>
           <button type="button" class="btn-danger btn-sm" onclick="hapusRss(${idx})">Hapus</button>
         </div>
@@ -829,6 +1697,7 @@
 
   function toggleRss(idx, status) {
     currentConfig.daftar_rss[idx].aktif = status;
+    updateStatMedia();
     setMediaDirty(true);
   }
 
@@ -843,6 +1712,7 @@
     currentConfig.daftar_rss.splice(idx, 1);
     perbaruiDropdownKota();
     renderRssList();
+    updateStatMedia();
     setMediaDirty(true);
   }
 
@@ -874,6 +1744,7 @@
       configSha = res.content.sha;
       currentConfig = updated;
       setMediaDirty(false);
+      updateStatMedia();
       tampilAlert(pesanSukses || "✅ Semua pengaturan & daftar media berhasil disimpan ke config.json!");
       return true;
     } catch (e) {
@@ -996,11 +1867,11 @@
       .filter(s => filterKota === "SEMUA" || (s.kota || "Umum") === filterKota);
 
     if (sumberAktif.length === 0) {
-      box.innerHTML = `<div style="color:#fca5a5; padding:14px; background:#450a0a; border-radius:8px;">Tidak ada media aktif untuk wilayah yang dipilih.</div>`;
+      box.innerHTML = `<div class="state-box error">Tidak ada media aktif untuk wilayah yang dipilih.</div>`;
       return;
     }
 
-    box.innerHTML = `<div style="color:#fde68a; padding:14px; background:var(--card-alt); border-radius:8px;">⏳ Sedang mengambil judul berita dari ${sumberAktif.length} media (${escHtml(filterKota)})...</div>`;
+    box.innerHTML = `<div class="state-box loading">⏳ Sedang mengambil judul berita dari ${sumberAktif.length} media (${escHtml(filterKota)})...</div>`;
 
     let kumpulan = [];
     await Promise.all(sumberAktif.map(async (sumber) => {
@@ -1024,7 +1895,7 @@
     }));
 
     if (kumpulan.length === 0) {
-      box.innerHTML = `<div style="color:#fca5a5; padding:14px; background:#450a0a; border-radius:8px;">⚠️ Pratinjau judul dari browser sedang gagal/dibatasi. Anda tetap bisa langsung menekan tombol kuning <strong>🔄 Grab & Kirim Berita Sekarang</strong> di atas untuk memproses lewat server GitHub.</div>`;
+      box.innerHTML = `<div class="state-box error">⚠️ Pratinjau judul dari browser sedang gagal/dibatasi. Anda tetap bisa langsung membuka menu <strong>Grab Cepat</strong> dan menekan <strong>🔄 Grab & Kirim Berita Sekarang</strong> untuk memproses lewat server GitHub.</div>`;
       return;
     }
 
@@ -1037,33 +1908,48 @@
           <div class="news-meta">${escHtml(item.media)} • ${escHtml(item.kota)} ${item.pubDate ? "• " + escHtml(item.pubDate) : ""}</div>
           <div class="news-title"><a href="${escHtml(item.link)}" target="_blank" rel="noopener">${escHtml(item.judul)}</a></div>
         </div>
-        <button class="btn-primary btn-sm" style="width:auto;" onclick="kirimDariRadar(${idx})">🎬 Jadikan Video</button>
+        <button type="button" class="btn-primary btn-sm btn-auto" onclick="kirimDariRadar(${idx})">🎬 Jadikan Video</button>
       </div>
     `).join("");
   }
 
+  function renderRunRow(r) {
+    let pillClass = "pill-running", label = r.status;
+    if (r.status === "completed") {
+      pillClass = r.conclusion === "success" ? "pill-success" : "pill-failure";
+      label = r.conclusion;
+    }
+    const waktu = new Date(r.created_at).toLocaleString("id-ID");
+    return `
+      <div class="run-row">
+        <div><strong>#${r.run_number}</strong> • ${escHtml(waktu)} (${escHtml(r.event)})</div>
+        <div><span class="pill ${pillClass}">${escHtml(label.toUpperCase())}</span></div>
+      </div>
+    `;
+  }
+
   async function muatRuns() {
     try {
-      const data = await ghFetch("/actions/runs?per_page=6");
+      const data = await ghFetch("/actions/runs?per_page=8");
       const box = document.getElementById("listRuns");
-      if (!data.workflow_runs || data.workflow_runs.length === 0) {
-        box.innerHTML = "<span style='color:var(--muted)'>Belum ada riwayat eksekusi.</span>";
+      const mini = document.getElementById("listRunsMini");
+      const runs = data.workflow_runs || [];
+
+      if (runs.length === 0) {
+        const emptyHtml = "<div class='state-box'>Belum ada riwayat eksekusi.</div>";
+        box.innerHTML = emptyHtml;
+        mini.innerHTML = emptyHtml;
+        document.getElementById("statLastRun").textContent = "Belum ada";
         return;
       }
-      box.innerHTML = data.workflow_runs.map(r => {
-        let pillClass = "pill-running", label = r.status;
-        if (r.status === "completed") {
-          pillClass = r.conclusion === "success" ? "pill-success" : "pill-failure";
-          label = r.conclusion;
-        }
-        const waktu = new Date(r.created_at).toLocaleString("id-ID");
-        return `
-          <div class="run-row">
-            <div><strong>#${r.run_number}</strong> • ${escHtml(waktu)} (${escHtml(r.event)})</div>
-            <div><span class="pill ${pillClass}">${escHtml(label.toUpperCase())}</span></div>
-          </div>
-        `;
-      }).join("");
+
+      box.innerHTML = runs.map(renderRunRow).join("");
+      mini.innerHTML = runs.slice(0, 3).map(renderRunRow).join("");
+
+      const latest = runs[0];
+      const latestText = latest.status === "completed" ? (latest.conclusion || "").toUpperCase() : latest.status.toUpperCase();
+      const latestColor = latestText === "SUCCESS" ? "#059669" : (latestText === "FAILURE" ? "#dc2626" : "#b45309");
+      document.getElementById("statLastRun").innerHTML = `<span style="color:${latestColor};">#${latest.run_number} ${escHtml(latestText)}</span>`;
     } catch (e) {
       console.warn(e.message);
     }
@@ -1077,11 +1963,13 @@
       const data = JSON.parse(fromBase64Unicode(file.content));
       const topik = (data.topik || []).slice().reverse();
       document.getElementById("countRiwayat").textContent = topik.length;
+      document.getElementById("statRiwayat").textContent = topik.length;
       const ul = document.getElementById("listRiwayat");
       ul.innerHTML = topik.length ? topik.map(t => `<li>${escHtml(t)}</li>`).join("") : "<li>Belum ada riwayat berita tersimpan.</li>";
     } catch (e) {
       riwayatSha = null;
       document.getElementById("countRiwayat").textContent = "0";
+      document.getElementById("statRiwayat").textContent = "0";
       document.getElementById("listRiwayat").innerHTML = "<li>File riwayat_berita.json belum ada (kosong).</li>";
     }
   }
@@ -1110,21 +1998,39 @@
   }
 
   function muatSemuaData() {
+    if (!getCreds().token) {
+      setStatusKoneksi("idle");
+      return;
+    }
     muatConfig();
     muatRuns();
     muatRiwayat();
   }
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") toggleSidebar(false);
+  });
+
   window.addEventListener("DOMContentLoaded", () => {
     perbaruiDropdownKota();
     const saved = localStorage.getItem("botbrita_creds");
     if (saved) {
-      const c = JSON.parse(saved);
-      document.getElementById("ghOwner").value = c.owner || "masmasngonten";
-      document.getElementById("ghRepo").value = c.repo || "botbrita";
-      document.getElementById("ghBranch").value = c.branch || "main";
-      document.getElementById("ghToken").value = c.token || "";
-      if (c.token) muatSemuaData();
+      try {
+        const c = JSON.parse(saved);
+        document.getElementById("ghOwner").value = c.owner || "masmasngonten";
+        document.getElementById("ghRepo").value = c.repo || "botbrita";
+        document.getElementById("ghBranch").value = c.branch || "main";
+        document.getElementById("ghToken").value = c.token || "";
+        if (c.token) {
+          muatSemuaData();
+        } else {
+          setStatusKoneksi("idle");
+        }
+      } catch (_) {
+        setStatusKoneksi("idle");
+      }
+    } else {
+      setStatusKoneksi("idle");
     }
   });
 </script>
